@@ -1,0 +1,264 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Freebird</title>
+
+<style>
+  /* ===== Réglages de base ===== */
+  * {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+  }
+
+  body {
+    font-family: Arial, sans-serif;
+    color: #222;
+    line-height: 1.6;
+  }
+
+  a {
+    text-decoration: none;
+  }
+
+  /* ===== Barre du haut ===== */
+  .navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 15px 40px;
+    background-color: white;
+    border-bottom: 1px solid #ddd;
+  }
+
+  .logo {
+    font-size: 26px;
+    font-weight: bold;
+    color: #16a34a;          /* vert */
+  }
+
+  .logo span {
+    color: #e11d48;          /* rouge */
+  }
+
+  /* ===== Boutons ===== */
+  .btn {
+    display: inline-block;
+    padding: 10px 22px;
+    border-radius: 25px;
+    font-weight: bold;
+    margin-left: 8px;
+  }
+
+  .btn-vert {
+    background-color: #16a34a;
+    color: white;
+  }
+
+  .btn-rouge {
+    background-color: #e11d48;
+    color: white;
+  }
+
+  .btn-contour {
+    border: 2px solid #16a34a;
+    color: #16a34a;
+  }
+
+  /* Effet quand la souris passe sur un bouton */
+  .btn:hover {
+    opacity: 0.8;
+  }
+
+  /* ===== Section principale (hero) ===== */
+  .hero {
+    text-align: center;
+    padding: 80px 20px;
+    background-color: #e8f7ee;   /* vert très clair */
+  }
+
+  .slogan {
+    display: inline-block;
+    background-color: #e11d48;
+    color: white;
+    padding: 6px 18px;
+    border-radius: 20px;
+    font-size: 14px;
+    margin-bottom: 20px;
+  }
+
+  .hero h1 {
+    font-size: 44px;
+    margin-bottom: 20px;
+  }
+
+  .hero h1 span {
+    color: #16a34a;
+  }
+
+  .hero p {
+    font-size: 18px;
+    color: #555;
+    max-width: 600px;
+    margin: 0 auto 30px auto;
+  }
+
+  /* ===== Sections avec titre ===== */
+  .section {
+    padding: 60px 40px;
+    text-align: center;
+  }
+
+  .section h2 {
+    font-size: 32px;
+    margin-bottom: 30px;
+    color: #16a34a;
+  }
+
+  /* ===== Cartes (fonctionnalités) ===== */
+  .cartes {
+    display: flex;
+    flex-wrap: wrap;           /* passe à la ligne si pas assez de place */
+    justify-content: center;
+    gap: 20px;
+  }
+
+  .carte {
+    width: 280px;
+    padding: 25px;
+    border: 1px solid #ddd;
+    border-radius: 12px;
+    background-color: white;
+  }
+
+  .carte h3 {
+    margin: 10px 0;
+    color: #e11d48;
+  }
+
+  .carte p {
+    color: #555;
+  }
+
+  /* ===== Section verte (étapes) ===== */
+  .vert {
+    background-color: #16a34a;
+    color: white;
+  }
+
+  .vert h2 {
+    color: white;
+  }
+
+  /* ===== Section finale ===== */
+  .final {
+    padding: 60px 20px;
+    text-align: center;
+    background-color: #fde8ed;   /* rouge très clair */
+  }
+
+  .final h2 {
+    margin-bottom: 15px;
+  }
+
+  .final p {
+    margin-bottom: 25px;
+  }
+
+  /* ===== Pied de page ===== */
+  .footer {
+    text-align: center;
+    padding: 20px;
+    background-color: #222;
+    color: white;
+    font-size: 14px;
+  }
+</style>
+</head>
+
+<body>
+
+  <!-- ===== BARRE DU HAUT ===== -->
+  <div class="navbar">
+    <div class="logo">Free<span>bird</span></div>
+
+    <div>
+      <!-- Changez connexion.html et inscription.html par vos vraies pages -->
+      <a href="connexion.html" class="btn btn-contour">Se connecter</a>
+      <a href="inscription.html" class="btn btn-rouge">S'inscrire</a>
+    </div>
+  </div>
+
+  <!-- ===== SECTION PRINCIPALE ===== -->
+  <div class="hero">
+    <div class="slogan">Be free like a free bird</div>
+    <h1>Gérez vos projets freelance <span>librement</span></h1>
+    <p>
+      Freebird réunit vos projets, vos clients et vos délais au même endroit.
+      Moins d'administratif, plus de temps pour ce que vous aimez faire.
+    </p>
+    <a href="inscription.html" class="btn btn-vert">Commencer gratuitement</a>
+    <a href="connexion.html" class="btn btn-contour">J'ai déjà un compte</a>
+  </div>
+
+  <!-- ===== FONCTIONNALITÉS ===== -->
+  <div class="section">
+    <h2>Ce que Freebird vous offre</h2>
+
+    <div class="cartes">
+      <div class="carte">
+        <h3>📋 Suivi de projets</h3>
+        <p>Créez vos projets, ajoutez des tâches et suivez leur avancement.</p>
+      </div>
+
+      <div class="carte">
+        <h3>🤝 Gestion des clients</h3>
+        <p>Gardez toutes les informations de vos clients au même endroit.</p>
+      </div>
+
+      <div class="carte">
+        <h3>⏰ Délais et rappels</h3>
+        <p>Ne ratez plus jamais une date de livraison.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== ÉTAPES (fond vert) ===== -->
+  <div class="section vert">
+    <h2>Comment ça marche ?</h2>
+
+    <div class="cartes">
+      <div class="carte">
+        <h3>1. Inscrivez-vous</h3>
+        <p>Créez votre compte gratuitement.</p>
+      </div>
+
+      <div class="carte">
+        <h3>2. Ajoutez vos projets</h3>
+        <p>Entrez vos missions et vos clients.</p>
+      </div>
+
+      <div class="carte">
+        <h3>3. Suivez et livrez</h3>
+        <p>Gardez le contrôle jusqu'à la fin.</p>
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== APPEL FINAL ===== -->
+  <div class="final">
+    <h2>Prêt à prendre votre envol ?</h2>
+    <p>Rejoignez Freebird dès aujourd'hui.</p>
+    <a href="inscription.html" class="btn btn-rouge">Créer mon compte</a>
+    <a href="connexion.html" class="btn btn-contour">Se connecter</a>
+  </div>
+
+  <!-- ===== PIED DE PAGE ===== -->
+  <div class="footer">
+    © 2026 Freebird – Tous droits réservés
+  </div>
+
+</body>
+</html>
