@@ -1,0 +1,119 @@
+
+:root {
+    --vert: #176B45;
+    --vert-fonce: #104B32;
+    --vert-clair: #E8F3EC;
+
+    --rouge: #C62828;
+    --rouge-fonce: #A51F1F;
+    --rouge-clair: #FCEAEA;
+
+    --blanc: #FFFFFF;
+    --fond: #F5F9F6;
+    --texte: #26382D;
+}
+
+body {
+    background: var(--fond);
+    color: var(--texte);
+}
+
+.navbar {
+    background: var(--vert-fonce);
+    color: var(--blanc);
+}
+
+.navbar a {
+    color: var(--blanc);
+}
+
+.page-header h1 {
+    color: var(--vert-fonce);
+}
+
+.projects-section {
+    background: var(--blanc);
+    border: 1px solid var(--vert-clair);
+}
+
+#showFormBtn {
+    background: var(--rouge);
+    color: var(--blanc);
+}
+
+#showFormBtn:hover {
+    background: var(--rouge-fonce);
+}
+
+thead {
+    background: var(--vert);
+}
+
+th {
+    color: var(--blanc);
+}
+
+tbody tr:hover {
+    background: var(--vert-clair);
+}
+
+.edit-btn {
+    background: var(--vert-clair);
+    color: var(--vert-fonce);
+}
+
+.delete-btn {
+    background: var(--rouge-clair);
+    color: var(--rouge);
+}
+
+.filters input:focus,
+.filters select:focus {
+    border-color: var(--vert);
+}
+
+/*  */
+
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 1000;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.6);
+
+    justify-content: center;
+    align-items: center;
+}
+
+.modal-content {
+    background: white;
+    width: 90%;
+    max-width: 500px;
+    padding: 25px;
+    border-radius: 12px;
+    position: relative;
+    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.2);
+}
+
+.modal-content h2 {
+    color: #176b3a;
+    margin-bottom: 20px;
+}
+
+.modal-content p {
+    margin: 12px 0;
+}
+
+.btn-fermer {
+    position: absolute;
+    top: 10px;
+    right: 15px;
+    border: none;
+    background: none;
+    font-size: 25px;
+    cursor: pointer;
+    color: #b22222;
+}

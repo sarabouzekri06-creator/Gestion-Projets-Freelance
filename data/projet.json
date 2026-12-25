@@ -1,0 +1,170 @@
+
+[
+    {
+        "id_projet": 1,
+        "titre": "Site web e-commerce",
+        "description": "Création d'une boutique en ligne",
+        "id_client": 1,
+        "budget": 5000,
+        "date_debut": "2026-12-01",
+        "date_fin": "2027-01-15",
+        "statut": "En cours",
+        "priorite": "Haute"
+    },
+    {
+        "id_projet": 2,
+        "titre": "Application de gestion",
+        "description": "Développement d'une application de gestion",
+        "id_client": 2,
+        "budget": 8000,
+        "date_debut": "2026-12-05",
+        "date_fin": "2027-02-10",
+        "statut": "En attente",
+        "priorite": "Moyenne"
+    },
+    {
+        "id_projet": 3,
+        "titre": "Site vitrine",
+        "description": "Création d'un site de présentation",
+        "id_client": 3,
+        "budget": 3500,
+        "date_debut": "2026-11-01",
+        "date_fin": "2026-12-15",
+        "statut": "Terminé",
+        "priorite": "Basse"
+    },
+    {
+        "id_projet": 4,
+        "titre": "Application mobile",
+        "description": "Développement d'une application mobile",
+        "id_client": 1,
+        "budget": 12000,
+        "date_debut": "2026-12-10",
+        "date_fin": "2027-03-10",
+        "statut": "En cours",
+        "priorite": "Haute"
+    },
+    {
+        "id_projet": 5,
+        "titre": "Refonte site web",
+        "description": "Amélioration d'un site existant",
+        "id_client": 2,
+        "budget": 4500,
+        "date_debut": "2027-01-05",
+        "date_fin": "2027-02-05",
+        "statut": "En attente",
+        "priorite": "Moyenne"
+    },
+    
+    {
+        "id_projet": 6,
+        "titre": "Plateforme de réservation",
+        "description": "Création d'une plateforme de réservation de salles et d'espaces",
+        "id_client": 3,
+        "budget": 6500,
+        "date_debut": "2027-01-10",
+        "date_fin": "2027-02-20",
+        "statut": "En cours",
+        "priorite": "Haute"
+    },
+    {
+        "id_projet": 7,
+        "titre": "Application de livraison",
+        "description": "Développement d'une application pour gérer les commandes et les livraisons",
+        "id_client": 1,
+        "budget": 9500,
+        "date_debut": "2027-01-15",
+        "date_fin": "2027-03-15",
+        "statut": "En attente",
+        "priorite": "Haute"
+    },
+    {
+        "id_projet": 8,
+        "titre": "Site web immobilier",
+        "description": "Création d'un site pour consulter et publier des annonces immobilières",
+        "id_client": 2,
+        "budget": 7200,
+        "date_debut": "2026-10-01",
+        "date_fin": "2026-11-20",
+        "statut": "Terminé",
+        "priorite": "Moyenne"
+    },
+    {
+        "id_projet": 9,
+        "titre": "Gestion de stock",
+        "description": "Développement d'un système de gestion des produits et des stocks",
+        "id_client": 3,
+        "budget": 5500,
+        "date_debut": "2027-02-01",
+        "date_fin": "2027-03-01",
+        "statut": "En cours",
+        "priorite": "Moyenne"
+    },
+    {
+        "id_projet": 10,
+        "titre": "Site web restaurant",
+        "description": "Création d'un site avec menu, réservation et présentation du restaurant",
+        "id_client": 1,
+        "budget": 4000,
+        "date_debut": "2026-11-10",
+        "date_fin": "2026-12-10",
+        "statut": "Terminé",
+        "priorite": "Basse"
+    },
+    {
+        "id_projet": 11,
+        "titre": "Application de facturation",
+        "description": "Création d'une application pour gérer les factures et les paiements",
+        "id_client": 2,
+        "budget": 8500,
+        "date_debut": "2027-02-15",
+        "date_fin": "2027-04-15",
+        "statut": "En attente",
+        "priorite": "Haute"
+    },
+    {
+        "id_projet": 12,
+        "titre": "Portfolio professionnel",
+        "description": "Création d'un portfolio pour présenter les compétences et les réalisations",
+        "id_client": 3,
+        "budget": 2500,
+        "date_debut": "2026-12-15",
+        "date_fin": "2027-01-05",
+        "statut": "En cours",
+        "priorite": "Basse"
+    },
+    {
+        "id_projet": 13,
+        "titre": "Système de gestion scolaire",
+        "description": "Développement d'une application pour gérer les étudiants, les cours et les notes",
+        "id_client": 1,
+        "budget": 11000,
+        "date_debut": "2027-03-01",
+        "date_fin": "2027-05-15",
+        "statut": "En attente",
+        "priorite": "Haute"
+    },
+    {
+        "id_projet": 14,
+        "titre": "Site web de voyage",
+        "description": "Création d'une plateforme pour présenter des destinations et organiser des voyages",
+        "id_client": 2,
+        "budget": 6000,
+        "date_debut": "2026-09-01",
+        "date_fin": "2026-10-15",
+        "statut": "Terminé",
+        "priorite": "Moyenne"
+    },
+    {
+        "id_projet": 15,
+        "titre": "Application de gestion des tâches",
+        "description": "Développement d'un outil pour organiser et suivre les tâches d'une équipe",
+        "id_client": 3,
+        "budget": 4800,
+        "date_debut": "2027-01-20",
+        "date_fin": "2027-02-20",
+        "statut": "Annulé",
+        "priorite": "Basse"
+    }
+
+]

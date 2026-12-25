@@ -1,0 +1,69 @@
+
+:root {
+    --vert: #176B45;
+    --vert-fonce: #104B32;
+    --vert-clair: #E8F3EC;
+
+    --rouge: #C62828;
+    --rouge-fonce: #A51F1F;
+
+    --blanc: #FFFFFF;
+    --fond: #F5F9F6;
+    --texte: #26382D;
+}
+
+body {
+    background: var(--fond);
+    color: var(--texte);
+}
+
+.navbar {
+    background: var(--vert-fonce);
+    color: var(--blanc);
+}
+
+.navbar a {
+    color: var(--blanc);
+}
+
+.container {
+    background: var(--blanc);
+    border: 1px solid var(--vert-clair);
+}
+
+.container h1 {
+    color: var(--vert-fonce);
+}
+
+.form-group label {
+    color: var(--vert-fonce);
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+    border-color: var(--vert);
+    box-shadow: 0 0 0 2px rgba(23, 107, 69, 0.12);
+}
+
+#saveBtn {
+    background: var(--rouge);
+    color: var(--blanc);
+}
+
+#saveBtn:hover {
+    background: var(--rouge-fonce);
+}
+
+.form-buttons a {
+    background: var(--vert-clair);
+    color: var(--vert-fonce);
+}
+
+.form-buttons a:hover {
+    background: #D5E9DB;
+}
+
+#errorMessage {
+    color: var(--rouge);
+}

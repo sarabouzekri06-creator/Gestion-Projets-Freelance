@@ -1,0 +1,30 @@
+
+[
+    {
+        "id_client": 1,
+        "nom": "Ahmed Benali",
+        "email": "ahmed@gmail.com",
+        "telephone": "0612345678",
+        "entreprise": "Digital Maroc",
+        "adresse": "Casablanca",
+        "date_creation": "2026-12-01"
+    },
+    {
+        "id_client": 2,
+        "nom": "Sara Amrani",
+        "email": "sara@gmail.com",
+        "telephone": "0623456789",
+        "entreprise": "Tech Solutions",
+        "adresse": "Rabat",
+        "date_creation": "2026-12-05"
+    },
+    {
+        "id_client": 3,
+        "nom": "Youssef Alaoui",
+        "email": "youssef@gmail.com",
+        "telephone": "0634567890",
+        "entreprise": "Web Agency",
+        "adresse": "Marrakech",
+        "date_creation": "2026-12-10"
+    }
+]

@@ -1,0 +1,86 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+    <link rel="stylesheet" href="/Gestion-Projets-Freelance/css/navbar.css">
+</head>
+<body>
+
+
+<nav class="navbar">
+
+    <a href="dashboard.html" class="logo">
+        <span class="logo-icon">F</span>
+        <span>FreeBird</span>
+    </a>
+
+    <div class="nav-links">
+         <a href="/Gestion-Projets-Freelance/pages/dashboard.html">Accueil</a>
+
+        <a href="/Gestion-Projets-Freelance/pages/projet/listProjet.html">Projets</a>
+
+        <a href="/Gestion-Projets-Freelance/pages/projet/projet-form.html">Ajouter un projet</a>
+
+        <a href="/Gestion-Projets-Freelance/pages/facture/listFacture.html">Factures</a>
+
+    </div>
+
+    <div class="account-container">
+
+        <button id="accountBtn" class="account-circle">
+            U
+        </button>
+
+        <div id="accountModal" class="account-modal">
+
+            <div class="account-info">
+                <div class="account-avatar" id="modalAvatar">U</div>
+
+                <div>
+                    <h3 id="userName">Utilisateur</h3>
+                    <p id="userEmail">email@example.com</p>
+                </div>
+            </div>
+
+            <hr>
+
+            <button id="editNameBtn" class="account-action">
+                Modifier le nom
+            </button>
+
+            <button id="logoutBtn" class="logout-btn">
+                Déconnexion
+            </button>
+
+        </div>
+
+    </div>
+
+</nav>
+
+<!-- Modal pour modifier le nom -->
+<div id="editNameModal" class="edit-name-modal">
+
+    <div class="edit-name-content">
+
+        <h2>Modifier mon nom</h2>
+
+        <form id="editNameForm">
+            <label for="newName">Nouveau nom</label>
+            <input type="text" id="newName" required>
+
+            <div class="edit-buttons">
+                <button type="button" id="cancelEdit">Annuler</button>
+                <button type="submit">Enregistrer</button>
+            </div>
+        </form>
+
+    </div>
+
+</div>
+
+    <script src="../js/navbar.js"></script>
+</body>
+</html>

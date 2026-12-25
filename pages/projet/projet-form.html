@@ -1,0 +1,66 @@
+
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Ajouter un projet</title>
+    <link rel="stylesheet" href="../../css/projet-form.css">
+</head>
+<body>
+    <div id="navbar"></div>
+
+
+    <h1>Ajouter un projet</h1>
+
+    <form id="projetForm">
+
+        <label>Titre du projet</label>
+        <input type="text" id="titre" required>
+
+        <label>Description</label>
+        <textarea id="description"></textarea>
+
+       <label for="id_client">Client :</label>
+        <select id="id_client" required>
+            <option value="">Choisir un client</option>
+        </select>
+
+        <label>Budget (DH)</label>
+        <input type="number" id="budget" min="0" required>
+
+        <label>Date de début</label>
+        <input type="date" id="date_debut" required>
+
+        <label>Date de fin</label>
+        <input type="date" id="date_fin" required>
+
+        <label>Statut</label>
+        <select id="statut" required>
+            <option value="">Choisir un statut</option>
+            <option value="En attente" selected>En attente</option>
+            <option value="En cours">En cours</option>
+            <option value="Terminé">Terminé</option>
+            <option value="Annulé">Annulé</option>
+        </select>
+
+        <label>Priorité</label>
+        <select id="priorite" required>
+            <option value="">Choisir une priorité</option>
+            <option value="Basse" selected>Basse</option>
+            <option value="Moyenne">Moyenne</option>
+            <option value="Haute">Haute</option>
+        </select>
+
+        <p id="errorMessage"></p>
+
+        <button type="submit"> Ajouter</button>
+        <a href="listProjet.html">Annuler</a>
+
+    </form>
+
+    <script src="../../js/projet-form.js"></script>
+    <script src="../../js/navbar.js"></script>
+
+</body>
+</html>

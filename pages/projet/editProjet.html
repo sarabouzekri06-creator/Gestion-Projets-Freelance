@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Document</title>
+</head>
+<body>
+    <div id="navbar"></div>
+
+    <h1>Modifier un projet</h1>
+
+<form id="modifierProjetForm">
+
+    <label>Titre</label>
+    <input type="text" id="titre" required>
+
+    <label>Description</label>
+    <textarea id="description" required></textarea>
+
+    <label for="id_client">Client :</label>
+    <select id="id_client" required>
+        <option value="">Choisir un client</option>
+    </select>
+
+    <label>Budget</label>
+    <input type="number" id="budget" required>
+
+    <label>Date début</label>
+    <input type="date" id="date_debut" required>
+
+    <label>Date fin</label>
+    <input type="date" id="date_fin" required>
+
+    <label>Statut</label>
+    <select id="statut">
+        <option>En attente</option>
+        <option>En cours</option>
+        <option>Terminé</option>
+        <option>Annulé</option>
+    </select>
+
+    <label>Priorité</label>
+    <select id="priorite">
+        <option>Basse</option>
+        <option>Moyenne</option>
+        <option>Haute</option>
+    </select>
+
+    <button type="submit">Enregistrer les modifications</button>
+
+</form>
+    <script src="../../js/editProjet.js"></script>
+    <script src="../../js/navbar.js"></script>
+
+</body>
+</html>
