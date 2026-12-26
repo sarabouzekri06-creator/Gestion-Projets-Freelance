@@ -1,0 +1,268 @@
+/* ===== Réglages de base ===== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  color: #222;
+  background-color: #f4f8f5;
+  line-height: 1.5;
+}
+
+a {
+  text-decoration: none;
+}
+
+/* ===== Barre du haut ===== */
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px 40px;
+  background-color: white;
+  border-bottom: 1px solid #ddd;
+}
+
+.logo {
+  font-size: 26px;
+  font-weight: bold;
+  color: #16a34a;            /* vert */
+}
+
+.logo span {
+  color: #e11d48;            /* rouge */
+}
+
+/* ===== Boutons ===== */
+.btn {
+  display: inline-block;
+  padding: 9px 20px;
+  border-radius: 25px;
+  font-size: 14px;
+  font-weight: bold;
+  margin-left: 8px;
+  cursor: pointer;
+  background: none;
+  border: 2px solid transparent;
+}
+
+.btn-vert {
+  background-color: #16a34a;
+  color: white;
+}
+
+.btn-rouge {
+  background-color: #e11d48;
+  color: white;
+}
+
+.btn-contour {
+  border-color: #16a34a;
+  color: #16a34a;
+}
+
+.btn:hover {
+  opacity: 0.8;
+}
+
+/* ===== Zone principale ===== */
+.contenu {
+  max-width: 1150px;
+  margin: 0 auto;
+  padding: 30px 20px 50px 20px;
+}
+
+h1 {
+  font-size: 32px;
+  color: #16a34a;
+}
+
+.sous-titre {
+  color: #666;
+  margin-bottom: 25px;
+}
+
+/* ===== Recherche + bouton ===== */
+.barre-outils {
+  display: flex;
+  justify-content: space-between;
+  gap: 15px;
+  margin-bottom: 20px;
+}
+
+.barre-outils input {
+  flex: 1;
+  padding: 11px 16px;
+  border: 1px solid #ccc;
+  border-radius: 25px;
+  font-size: 15px;
+}
+
+.barre-outils .btn {
+  margin-left: 0;
+}
+
+/* ===== Formulaire ===== */
+.carte-formulaire {
+  background-color: white;
+  border: 1px solid #e0e0e0;
+  border-left: 6px solid #e11d48;
+  border-radius: 12px;
+  padding: 25px;
+  margin-bottom: 25px;
+}
+
+.carte-formulaire h2 {
+  font-size: 20px;
+  margin-bottom: 20px;
+}
+
+.grille-formulaire {
+  display: grid;
+  grid-template-columns: 1fr 1fr;   /* 2 colonnes */
+  gap: 15px;
+  margin-bottom: 15px;
+}
+
+.champ.large {
+  grid-column: 1 / 3;               /* prend les 2 colonnes */
+}
+
+.champ label {
+  display: block;
+  font-size: 14px;
+  font-weight: bold;
+  margin-bottom: 5px;
+}
+
+.champ input {
+  width: 100%;
+  padding: 10px 12px;
+  border: 1px solid #ccc;
+  border-radius: 8px;
+  font-size: 15px;
+}
+
+.champ input:focus,
+.barre-outils input:focus {
+  outline: none;
+  border-color: #16a34a;
+}
+
+.erreur {
+  color: #e11d48;
+  font-weight: bold;
+  font-size: 14px;
+  margin-bottom: 12px;
+  min-height: 20px;
+}
+
+#btn-enregistrer {
+  margin-left: 0;
+}
+
+/* ===== Tableau ===== */
+.carte-tableau {
+  background-color: white;
+  border: 1px solid #e0e0e0;
+  border-radius: 12px;
+  padding: 20px;
+}
+
+.compteur {
+  color: #666;
+  font-size: 14px;
+  margin-bottom: 12px;
+}
+
+.defilement {
+  overflow-x: auto;       /* barre de défilement sur petit écran */
+}
+
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 14px;
+}
+
+th {
+  text-align: left;
+  padding: 12px 10px;
+  background-color: #e8f7ee;
+  color: #0f6b31;
+}
+
+td {
+  padding: 12px 10px;
+  border-bottom: 1px solid #eee;
+}
+
+tr:hover td {
+  background-color: #fafafa;
+}
+
+/* Petits boutons du tableau */
+.btn-petit {
+  padding: 5px 12px;
+  font-size: 13px;
+  border-radius: 15px;
+  border: 2px solid transparent;
+  cursor: pointer;
+  font-weight: bold;
+  background: none;
+}
+
+.btn-modifier {
+  border-color: #16a34a;
+  color: #16a34a;
+}
+
+.btn-supprimer {
+  border-color: #e11d48;
+  color: #e11d48;
+  margin-left: 5px;
+}
+
+.btn-petit:hover {
+  opacity: 0.7;
+}
+
+.vide {
+  text-align: center;
+  color: #888;
+  padding: 30px 0 10px 0;
+}
+
+/* ===== Pied de page ===== */
+.footer {
+  text-align: center;
+  padding: 20px;
+  background-color: #222;
+  color: white;
+  font-size: 14px;
+}
+
+/* ===== Petits écrans ===== */
+@media (max-width: 700px) {
+  .grille-formulaire {
+    grid-template-columns: 1fr;
+  }
+  .champ.large {
+    grid-column: auto;
+  }
+  .barre-outils {
+    flex-direction: column;
+  }
+  .navbar {
+    padding: 12px 15px;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  .navbar .btn {
+    margin-left: 0;
+    margin-right: 6px;
+  }
+}
