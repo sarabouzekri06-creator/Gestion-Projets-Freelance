@@ -1,0 +1,233 @@
+/* ===== Réglages de base ===== */
+* {
+  margin: 0;
+  padding: 0;
+  box-sizing: border-box;
+}
+
+body {
+  font-family: Arial, sans-serif;
+  color: #222;
+  background-color: #f4f8f5;
+  line-height: 1.5;
+}
+
+a {
+  text-decoration: none;
+}
+
+/* ===== Barre du haut ===== */
+.navbar {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  padding: 15px 40px;
+  background-color: white;
+  border-bottom: 1px solid #ddd;
+}
+
+.logo {
+  font-size: 26px;
+  font-weight: bold;
+  color: #16a34a;            /* vert */
+}
+
+.logo span {
+  color: #e11d48;            /* rouge */
+}
+
+/* ===== Boutons ===== */
+.btn {
+  display: inline-block;
+  padding: 9px 20px;
+  border-radius: 25px;
+  font-size: 14px;
+  font-weight: bold;
+  margin-left: 8px;
+  cursor: pointer;
+  background: none;
+  border: 2px solid transparent;
+}
+
+.btn-rouge {
+  background-color: #e11d48;
+  color: white;
+}
+
+.btn-contour {
+  border-color: #16a34a;
+  color: #16a34a;
+}
+
+.btn:hover {
+  opacity: 0.8;
+}
+
+/* ===== Zone principale ===== */
+.contenu {
+  max-width: 1150px;
+  margin: 0 auto;
+  padding: 30px 20px 50px 20px;
+}
+
+h1 {
+  font-size: 32px;
+  color: #16a34a;
+}
+
+.sous-titre {
+  color: #666;
+  margin-bottom: 25px;
+}
+
+/* ===== Les 6 cartes ===== */
+.cartes {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);   /* 3 colonnes */
+  gap: 18px;
+  margin-bottom: 30px;
+}
+
+.carte {
+  background-color: white;
+  border-radius: 12px;
+  padding: 20px;
+  border: 1px solid #e0e0e0;
+  border-left: 6px solid #16a34a;          /* bande verte à gauche */
+}
+
+.carte.rouge {
+  border-left-color: #e11d48;              /* bande rouge */
+}
+
+.carte .titre {
+  font-size: 14px;
+  color: #666;
+}
+
+.carte .valeur {
+  font-size: 30px;
+  font-weight: bold;
+  margin: 5px 0;
+}
+
+.carte .detail {
+  font-size: 13px;
+  color: #888;
+}
+
+/* ===== Les 4 graphiques ===== */
+.graphiques {
+  display: grid;
+  grid-template-columns: repeat(2, 1fr);   /* 2 colonnes */
+  gap: 18px;
+}
+
+.graphique {
+  background-color: white;
+  border-radius: 12px;
+  padding: 20px;
+  border: 1px solid #e0e0e0;
+}
+
+.graphique h3 {
+  font-size: 16px;
+  margin-bottom: 15px;
+}
+
+.graphique svg {
+  width: 100%;
+  height: auto;
+  display: block;
+}
+
+/* Cercle (donut / pie) à gauche, légende à droite */
+.circulaire {
+  display: flex;
+  align-items: center;
+  gap: 25px;
+  flex-wrap: wrap;
+}
+
+.circulaire svg {
+  width: 200px;
+  flex-shrink: 0;
+}
+
+/* ===== Légende ===== */
+.legende {
+  list-style: none;
+  font-size: 14px;
+}
+
+.legende li {
+  margin-bottom: 8px;
+}
+
+.legende .point {
+  display: inline-block;
+  width: 12px;
+  height: 12px;
+  border-radius: 3px;
+  margin-right: 8px;
+}
+
+.legende b {
+  margin-left: 6px;
+}
+
+/* ===== Texte dans les graphiques (SVG) ===== */
+.graphique text {
+  font-size: 11px;
+  fill: #555;
+}
+
+.graphique .valeur-barre {
+  font-weight: bold;
+  fill: #222;
+}
+
+.graphique .total-donut {
+  font-size: 26px;
+  font-weight: bold;
+  fill: #222;
+}
+
+.graphique .petit {
+  font-size: 11px;
+  fill: #888;
+}
+
+/* ===== Pied de page ===== */
+.footer {
+  text-align: center;
+  padding: 20px;
+  background-color: #222;
+  color: white;
+  font-size: 14px;
+}
+
+/* ===== Petits écrans (téléphone) ===== */
+@media (max-width: 800px) {
+  .cartes {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .graphiques {
+    grid-template-columns: 1fr;
+  }
+}
+
+@media (max-width: 500px) {
+  .cartes {
+    grid-template-columns: 1fr;
+  }
+  .navbar {
+    padding: 12px 15px;
+    flex-wrap: wrap;
+    gap: 10px;
+  }
+  .btn {
+    margin-left: 0;
+    margin-right: 6px;
+  }
+}
