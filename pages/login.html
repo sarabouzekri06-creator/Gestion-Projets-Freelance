@@ -4,56 +4,60 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Connexion - Freelance Management</title>
+    <title data-i18n="t_connexion">Connexion - Freelance Management</title>
     <link rel="stylesheet" href="../css/auth.css">
 </head>
 <body>
 
+
     <div class="auth-container">
 
         <div class="auth-card login-card">
-            <h1>Freelance Management</h1>
-            <h2>Bienvenue !</h2>
-            <p>Connectez-vous à votre compte</p>
+            <h1 data-i18n="app">Freelance Management</h1>
+            <h2 data-i18n="bienvenue">Bienvenue !</h2>
+            <p data-i18n="connectez">Connectez-vous à votre compte</p>
 
             <form id="loginForm">
 
                 <div class="form-group">
-                    <label for="email">Adresse e-mail</label>
+                    <label for="email" data-i18n="email">Adresse e-mail</label>
                     <input
                         type="email"
                         id="email"
-                        placeholder="exemple@email.com"
+                        placeholder="exemple@email.com" data-i18n-placeholder="exemple_email"
                         required
                     >
                 </div>
 
                 <div class="form-group">
-                    <label for="password">Mot de passe</label>
+                    <label for="password" data-i18n="mdp">Mot de passe</label>
                     <input
                         type="password"
                         id="password"
-                        placeholder="Votre mot de passe"
+                        placeholder="Votre mot de passe" data-i18n-placeholder="votre_mdp"
                         required
                     >
                 </div>
 
                 <p id="errorMessage"></p>
 
-                <button type="submit">Se connecter</button>
+                <button type="submit" data-i18n="se_connecter">Se connecter</button>
 
             </form>
 
             <p class="auth-link">
-                Vous n'avez pas de compte ?
-                <a href="inscription.html">Créer un compte</a>
+                <span data-i18n="pas_compte">Vous n'avez pas de compte ?</span>
+                <a href="inscription.html" data-i18n="creer_compte_titre">Créer un compte</a>
             </p>
 
         </div>
 
     </div>
 
+    <script src="../js/i18n.js"></script>
     <script src="../js/user.js"></script>
+    <script src="../js/alert.js"></script>
 <script src="../js/auth.js"></script>
+
 </body>
 </html>

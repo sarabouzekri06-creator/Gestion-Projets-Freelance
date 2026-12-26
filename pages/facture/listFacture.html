@@ -4,8 +4,10 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Liste des factures - FreeBird</title>
+    <title data-i18n="t_list_f">Liste des factures - FreeBird</title>
+
     <link rel="stylesheet" href="../../css/facture.css">
+    <link rel="stylesheet" href="../../css/alert.css">
 </head>
 
 <body>
@@ -15,12 +17,12 @@
     <main class="container">
 
         <div class="form-header">
-            <h1>Liste des factures</h1>
-            <p>Gérez vos factures facilement.</p>
+            <h1 data-i18n="liste_f">Liste des factures</h1>
+            <p data-i18n="gerez_f">Gérez vos factures facilement.</p>
         </div>
 
         <div class="form-buttons">
-            <a href="addFacture.html" class="btn-submit">
+            <a href="addFacture.html" class="btn-submit" data-i18n="ajouter_f">
                 Ajouter une facture
             </a>
         </div>
@@ -31,19 +33,19 @@
             <input
                 type="text"
                 id="rechercheFacture"
-                placeholder="Rechercher par numéro, client ou projet..."
+                placeholder="Rechercher par numéro, client ou projet..." data-i18n-placeholder="rech_f"
             >
 
             <select id="filtreStatut">
-                <option value="">Tous les statuts</option>
-                <option value="En attente">En attente</option>
-                <option value="Payée">Payée</option>
-                <option value="Partiellement payée">Partiellement payée</option>
-                <option value="En retard">En retard</option>
+                <option value="" data-i18n="tous_statuts">Tous les statuts</option>
+                <option value="En attente" data-i18n="en_attente">En attente</option>
+                <option value="Payée" data-i18n="payee">Payée</option>
+                <option value="Partiellement payée" data-i18n="partielle">Partiellement payée</option>
+                <option value="En retard" data-i18n="retard">En retard</option>
             </select>
 
             <select id="filtreClient">
-                <option value="">Tous les clients</option>
+                <option value="" data-i18n="tous_clients">Tous les clients</option>
             </select>
 
         </div>
@@ -54,13 +56,13 @@
             <table>
                 <thead>
                     <tr>
-                        <th data-sort="numero">Numéro de facture ↕</th>
-                        <th data-sort="client">Client ↕</th>
-                        <th>Projet</th>
-                        <th data-sort="montant">Montant total ↕</th>
-                        <th>Date d'émission</th>
-                        <th>Statut</th>
-                        <th>Actions</th>
+                        <th data-sort="numero" data-i18n="tri_num">Numéro de facture ↕</th>
+                        <th data-sort="client" data-i18n="tri_client">Client ↕</th>
+                        <th data-i18n="nom_du_projet">Projet</th>
+                        <th data-sort="montant" data-i18n="tri_montant">Montant total ↕</th>
+                        <th data-i18n="date_emission">Date d'émission</th>
+                        <th data-i18n="statut">Statut</th>
+                        <th data-i18n="actions">Actions</th>
                     </tr>
                 </thead>
 
@@ -74,51 +76,131 @@
         <!-- Pagination -->
         <div class="pagination">
 
-            <button type="button" id="precedent">Previous</button>
+            <button type="button" id="precedent" data-i18n="precedent">Précédent</button>
 
             <div id="numerosPages"></div>
 
-            <button type="button" id="suivant">Next</button>
+            <button type="button" id="suivant" data-i18n="suivant">Suivant</button>
 
         </div>
 
     </main>
 
-    <!-- Fenêtre de détails -->
+    <!-- Fenêtre de détails de la facture -->
     <div id="factureModal" class="modal">
 
-        <div class="modal-content">
+        <div class="modal-content facture-details">
 
-            <button type="button" id="fermerModal">×</button>
+            <!-- En-tête -->
+            <div class="facture-header">
 
-            <h2>Détails de la facture</h2>
+                <div>
+                    <span class="facture-label" data-i18n="facture_maj">FACTURE</span>
+                    <h2 id="voirNumero"></h2>
+                    <p data-i18n="slogan">FreeBird - Gestion de projets freelance</p>
+                </div>
 
-            <h3>Informations générales</h3>
+                <button type="button" id="fermerModal" class="btn-fermer">
+                    ×
+                </button>
 
-            <p>Numéro : <span id="voirNumero"></span></p>
-            <p>Date d'émission : <span id="voirEmission"></span></p>
-            <p>Date d'échéance : <span id="voirEcheance"></span></p>
+            </div>
 
-            <h3>Informations client</h3>
+            <div class="facture-separateur"></div>
 
-            <p>Client : <span id="voirClient"></span></p>
-            <p>Email : <span id="voirEmail"></span></p>
-            <p>Téléphone : <span id="voirTelephone"></span></p>
+            <!-- Informations générales -->
+            <div class="facture-section">
 
-            <h3>Informations projet</h3>
+                <h3 data-i18n="infos_gen">Informations générales</h3>
 
-            <p>Projet : <span id="voirProjet"></span></p>
-            <p>Description : <span id="voirDescription"></span></p>
+                <div class="facture-grid">
 
-            <h3>Informations financières</h3>
+                    <div class="facture-info">
+                        <span data-i18n="date_emission">Date d'émission</span>
+                        <strong id="voirEmission"></strong>
+                    </div>
 
-            <p>Montant total : <span id="voirMontant"></span></p>
-            <p>Statut : <span id="voirStatut"></span></p>
+                    <div class="facture-info">
+                        <span data-i18n="date_echeance">Date d'échéance</span>
+                        <strong id="voirEcheance"></strong>
+                    </div>
+
+                    <div class="facture-info">
+                        <span data-i18n="statut">Statut</span>
+                        <strong id="voirStatut" class="facture-statut"></strong>
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- Informations client et projet -->
+            <div class="facture-grid">
+
+                <div class="facture-card">
+
+                    <h3 data-i18n="info_client">Informations client</h3>
+
+                    <div class="facture-info">
+                        <span data-i18n="client">Client</span>
+                        <strong id="voirClient"></strong>
+                    </div>
+
+                    <div class="facture-info">
+                        <span data-i18n="mail">Email</span>
+                        <strong id="voirEmail"></strong>
+                    </div>
+
+                    <div class="facture-info">
+                        <span data-i18n="tel">Téléphone</span>
+                        <strong id="voirTelephone"></strong>
+                    </div>
+
+                </div>
+
+                <div class="facture-card">
+
+                    <h3 data-i18n="info_projet">Informations projet</h3>
+
+                    <div class="facture-info">
+                        <span data-i18n="nom_du_projet">Projet</span>
+                        <strong id="voirProjet"></strong>
+                    </div>
+
+                    <div class="facture-info">
+                        <span data-i18n="description">Description</span>
+                        <strong id="voirDescription"></strong>
+                    </div>
+
+                </div>
+
+            </div>
+
+            <!-- Montant total -->
+            <div class="facture-total">
+
+                <span data-i18n="montant">Montant total</span>
+
+                <strong id="voirMontant"></strong>
+
+            </div>
+
+            <!-- Bouton retourner -->
+            <div class="facture-footer">
+
+                <button type="button" id="btnRetourner" class="btn-retourner" data-i18n="retourner">
+                    Retourner
+                </button>
+
+            </div>
 
         </div>
 
     </div>
 
+    <!-- JavaScript -->
+    <script src="../../js/i18n.js"></script>
+    <script src="../../js/alert.js"></script>
     <script src="../../js/facture.js"></script>
     <script src="../../js/navbar.js"></script>
 

@@ -485,29 +485,37 @@ fermerModal.addEventListener("click", function() {
 });
 
 
+const btnRetourner = document.getElementById("btnRetourner");
+
+if (btnRetourner) {
+    btnRetourner.addEventListener("click", function() {
+        factureModal.classList.remove("active");
+    });
+}
+
+
+
 // SUPPRIMER UNE FACTURE
 
-function supprimerFacture(id) {
+async function supprimerFacture(id) {
 
-    const confirmation = confirm(
+    const confirmation = await demanderConfirmation(
         "Voulez-vous vraiment supprimer cette facture ?"
     );
 
-    if (confirmation) {
-
-        listeFactures = listeFactures.filter(function(facture) {
-            return Number(facture.id_facture) !== Number(id);
-        });
-
-        localStorage.setItem(
-            "factures",
-            JSON.stringify(listeFactures)
-        );
-
-        afficherFactures();
-
+    if (!confirmation) {
+        return;
     }
 
+    listeFactures = listeFactures.filter(function(facture) {
+        return Number(facture.id_facture) !== Number(id);
+    });
+
+    localStorage.setItem("factures", JSON.stringify(listeFactures));
+
+    afficherFactures();
+
+    afficherMessage("Facture supprimée avec succès !");
 }
 
 

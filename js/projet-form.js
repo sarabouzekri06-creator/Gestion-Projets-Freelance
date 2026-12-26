@@ -14,18 +14,17 @@ async function getProjets() {
 
     const resp = await fetch("/Gestion-Projets-Freelance/data/projet.json");
 
-    if (resp.ok) {
-
-        projets = await resp.json();
-
-        localStorage.setItem("projets", JSON.stringify(projets));
-
-        return projets;
-
-    } else {
+    if (!resp.ok) {
         throw new Error("Erreur de chargement des projets");
     }
+
+    projets = await resp.json();
+
+    localStorage.setItem("projets", JSON.stringify(projets));
+
+    return projets;
 }
+
 
 
 // Récupérer les clients
@@ -40,17 +39,15 @@ async function getClients() {
 
     const resp = await fetch("/Gestion-Projets-Freelance/data/clients.json");
 
-    if (resp.ok) {
-
-        clients = await resp.json();
-
-        localStorage.setItem("clients", JSON.stringify(clients));
-
-        return clients;
-
-    } else {
+    if (!resp.ok) {
         throw new Error("Erreur de chargement des clients");
     }
+
+    clients = await resp.json();
+
+    localStorage.setItem("clients", JSON.stringify(clients));
+
+    return clients;
 }
 
 
@@ -80,6 +77,7 @@ async function remplirClients() {
 
 async function ajouterProjet() {
 
+    delete errorMessage.dataset.i18n;
     errorMessage.textContent = "";
 
     const titre = document.getElementById("titre").value;
@@ -91,20 +89,16 @@ async function ajouterProjet() {
     const statut = document.getElementById("statut").value;
     const priorite = document.getElementById("priorite").value;
 
-
     // Vérifier les dates
 
     if (date_debut > date_fin) {
 
-        errorMessage.textContent =
-            "La date de fin doit être après la date de début.";
+        dire(errorMessage, "date_invalide");
 
         return false;
     }
 
-
     const projets = await getProjets();
-
 
     // Générer un nouvel ID
 
@@ -117,7 +111,6 @@ async function ajouterProjet() {
         ) + 1;
 
     }
-
 
     // Créer le nouveau projet
 
@@ -134,7 +127,6 @@ async function ajouterProjet() {
         priorite: priorite
 
     };
-
 
     // Ajouter le projet
 
@@ -164,15 +156,17 @@ projetForm.addEventListener("submit", async function(event) {
 
         if (resultat) {
 
-            alert("Projet ajouté avec succès");
+            afficherMessage(t("projet_ajoute"));
 
-            window.location.href = "listProjet.html";
+            setTimeout(function() {
+                window.location.href = "listProjet.html";
+            }, 1500);
 
         }
 
     } catch (error) {
 
-        errorMessage.textContent = error.message;
+        dire(errorMessage, CLES[error.message] || error.message);
 
     }
 
@@ -189,7 +183,7 @@ async function initialiser() {
 
     } catch (error) {
 
-        errorMessage.textContent = error.message;
+        dire(errorMessage, CLES[error.message] || error.message);
 
     }
 

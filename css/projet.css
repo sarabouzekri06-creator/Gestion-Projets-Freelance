@@ -1,79 +1,193 @@
 
-:root {
-    --vert: #176B45;
-    --vert-fonce: #104B32;
-    --vert-clair: #E8F3EC;
-
-    --rouge: #C62828;
-    --rouge-fonce: #A51F1F;
-    --rouge-clair: #FCEAEA;
-
-    --blanc: #FFFFFF;
-    --fond: #F5F9F6;
-    --texte: #26382D;
+/* RESET */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
 }
 
+/* BODY */
 body {
-    background: var(--fond);
-    color: var(--texte);
+    font-family: Arial, sans-serif;
+    background-color: #f4f8f5;
+    color: #263b2d;
+    min-height: 100vh;
 }
 
-.navbar {
-    background: var(--vert-fonce);
-    color: var(--blanc);
+/* NAVBAR */
+#navbar {
+    width: 100%;
+    margin: 0;
+    padding: 0;
 }
 
-.navbar a {
-    color: var(--blanc);
+/* CONTENEUR PRINCIPAL */
+.container {
+    width: 90%;
+    max-width: 1200px;
+    margin: 40px auto;
 }
 
-.page-header h1 {
-    color: var(--vert-fonce);
+/* TITRE */
+h1 {
+    color: #1d5938;
+    margin-bottom: 25px;
+    font-size: 28px;
+    text-align:center;
 }
 
-.projects-section {
-    background: var(--blanc);
-    border: 1px solid var(--vert-clair);
+/* BOUTON AJOUTER */
+body main > button {
+    background: #237a48;
+    border: none;
+    padding: 12px 18px;
+    border-radius: 7px;
+    margin-bottom: 25px;
+    cursor: pointer;
 }
 
-#showFormBtn {
-    background: var(--rouge);
-    color: var(--blanc);
+body main > button:hover {
+    background: #185c34;
 }
 
-#showFormBtn:hover {
-    background: var(--rouge-fonce);
+body main > button a {
+    color: white;
+    text-decoration: none;
+    font-size: 14px;
+    font-weight: bold;
+}
+
+/* RECHERCHE ET FILTRES */
+#rechercheProjet,
+#filtreStatut,
+#filtreClient {
+    padding: 12px 15px;
+    border: 1px solid #d5e0d7;
+    border-radius: 7px;
+    background: white;
+    color: #263b30;
+    font-size: 14px;
+    margin: 5px 8px 20px 0;
+    outline: none;
+}
+
+#rechercheProjet {
+    width: 300px;
+    max-width: 100%;
+}
+
+#rechercheProjet:focus,
+#filtreStatut:focus,
+#filtreClient:focus {
+    border-color: #237a48;
+}
+
+/* TABLEAU */
+table {
+    width: 100%;
+    border-collapse: collapse;
+    background: white;
+    border-radius: 12px;
+    overflow: hidden;
+    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.06);
 }
 
 thead {
-    background: var(--vert);
+    background: #e5f1e8;
 }
 
 th {
-    color: var(--blanc);
+    color: #205d38;
+    font-weight: bold;
+}
+
+th,
+td {
+    padding: 15px 12px;
+    text-align: left;
+    border-bottom: 1px solid #e8eee9;
+    font-size: 13px;
+}
+
+th#triBudget {
+    cursor: pointer;
+}
+
+th#triBudget:hover {
+    background: #d5e8da;
 }
 
 tbody tr:hover {
-    background: var(--vert-clair);
+    background: #f7faf7;
 }
 
-.edit-btn {
-    background: var(--vert-clair);
-    color: var(--vert-fonce);
+/* BOUTONS ACTIONS */
+td button {
+    padding: 7px 10px;
+    border: none;
+    border-radius: 5px;
+    cursor: pointer;
+    margin: 2px;
+    font-size: 12px;
 }
 
-.delete-btn {
-    background: var(--rouge-clair);
-    color: var(--rouge);
+.btn-view {
+    background: #e5f1e8;
+    color: #237a48;
 }
 
-.filters input:focus,
-.filters select:focus {
-    border-color: var(--vert);
+.btn-edit {
+    background: #fff1d6;
+    color: #946414;
 }
 
-/*  */
+.btn-delete {
+    background: #fde8e8;
+    color: #bd3030;
+}
 
+td button:hover {
+    opacity: 0.8;
+}
+
+/* MESSAGE VIDE */
+#emptyMessage {
+    text-align: center;
+    color: #89958d;
+    margin-top: 20px;
+}
+
+/* PAGINATION */
+.pagination {
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    gap: 10px;
+    margin: 30px 0;
+}
+
+.pagination button,
+#numerosPages button {
+    padding: 8px 13px;
+    border: none;
+    border-radius: 5px;
+    background: #e5f1e8;
+    color: #237a48;
+    cursor: pointer;
+    margin: 2px;
+}
+
+.pagination button:hover,
+#numerosPages button:hover {
+    background: #cfe5d5;
+}
+
+#numerosPages button.active {
+    background: #237a48;
+    color: white;
+}
+
+/* MODAL */
 .modal {
     display: none;
     position: fixed;
@@ -82,38 +196,233 @@ tbody tr:hover {
     left: 0;
     width: 100%;
     height: 100%;
-    background: rgba(0, 0, 0, 0.6);
-
+    background: rgba(0, 0, 0, 0.5);
     justify-content: center;
     align-items: center;
 }
 
+.modal.active {
+    display: flex;
+}
+
 .modal-content {
+    position: relative;
     background: white;
     width: 90%;
     max-width: 500px;
     padding: 25px;
     border-radius: 12px;
-    position: relative;
-    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.2);
+    border-top: 5px solid #237a48;
 }
 
 .modal-content h2 {
-    color: #176b3a;
+    color: #1d5938;
     margin-bottom: 20px;
 }
 
 .modal-content p {
-    margin: 12px 0;
+    color: #263b2d;
+    margin-bottom: 12px;
+    font-size: 14px;
 }
 
 .btn-fermer {
     position: absolute;
     top: 10px;
-    right: 15px;
+    right: 12px;
+    background: #fde8e8;
+    color: #bd3030;
     border: none;
-    background: none;
-    font-size: 25px;
+    border-radius: 5px;
+    padding: 5px 10px;
+    font-size: 20px;
     cursor: pointer;
-    color: #b22222;
+}
+
+/* RESPONSIVE */
+@media (max-width: 768px) {
+    .container {
+        width: 94%;
+        margin: 25px auto;
+    }
+
+    h1 {
+        font-size: 24px;
+    }
+
+    #rechercheProjet,
+    #filtreStatut,
+    #filtreClient {
+        width: 100%;
+        margin-bottom: 10px;
+    }
+
+    table {
+        display: block;
+        overflow-x: auto;
+        white-space: nowrap;
+    }
+
+    .modal-content {
+        padding: 20px;
+    }
+}
+
+
+/* MODAL PROJET */
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 1000;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.5);
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+/* FENETRE DETAILS */
+.projet-details {
+    width: 95vw;
+    max-width: 1150px; /* Avant : 1050px */
+    margin: auto;
+    padding: 35px;
+    background: #ffffff;
+    border-radius: 16px;
+    max-height: 90vh;
+    overflow-y: auto;
+    box-sizing: border-box;
+}
+
+/* EN-TETE */
+.projet-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+}
+
+.projet-label {
+    color: #237a48;
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+.projet-header h2 {
+    color: #263b2d;
+    margin-top: 8px;
+    font-size: 25px;
+}
+
+.projet-separateur {
+    height: 1px;
+    background: #e5eee7;
+    margin: 22px 0;
+}
+
+/* DEUX COLONNES */
+.projet-informations {
+    display: grid;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    gap: 20px;
+}
+
+/* CARTES */
+.projet-card {
+    background: #f7faf7;
+    border: 1px solid #e5eee7;
+    border-radius: 12px;
+    padding: 25px;
+    min-width: 0;
+}
+
+.projet-card h3 {
+    color: #237a48;
+    font-size: 16px;
+    margin-bottom: 22px;
+}
+
+/* INFORMATIONS */
+.projet-info {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    margin-bottom: 18px;
+    min-width: 0;
+}
+
+.projet-info span {
+    color: #829087;
+    font-size: 13px;
+}
+
+.projet-info strong {
+    color: #263b2d;
+    font-size: 14px;
+    overflow-wrap: anywhere;
+}
+
+/* BOUTON RETOURNER */
+.projet-footer {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 25px;
+    padding-top: 20px;
+    border-top: 1px solid #e5eee7;
+}
+
+.btn-retourner {
+    background-color: #237a48;
+    color: white;
+    border: none;
+    padding: 12px 25px;
+    border-radius: 7px;
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.btn-retourner:hover {
+    background-color: #185c34;
+}
+
+/* RESPONSIVE */
+@media (max-width: 650px) {
+
+    .modal {
+        padding: 10px;
+    }
+
+    .projet-details {
+        width: 100%;
+        padding: 20px;
+    }
+
+    .projet-informations {
+        grid-template-columns: 1fr;
+    }
+
+    .projet-header h2 {
+        font-size: 20px;
+    }
+}
+
+/* CORRECTION LARGEUR MODAL PROJET */
+#modalProjet .modal-content.projet-details {
+    width: 50% !important;
+    max-width: 1150px !important;
+    padding: 35px;
+    border-top: none;
+    border-radius: 16px;
+    box-sizing: border-box;
+}
+
+td select {
+    width: 100%;
+    max-width: 150px;
+    padding: 6px 8px;
 }

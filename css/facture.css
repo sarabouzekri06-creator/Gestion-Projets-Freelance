@@ -1,10 +1,12 @@
 
+/* RESET */
 * {
     margin: 0;
     padding: 0;
     box-sizing: border-box;
 }
 
+/* BODY */
 body {
     font-family: Arial, sans-serif;
     background-color: #f4f8f5;
@@ -12,15 +14,25 @@ body {
     min-height: 100vh;
 }
 
-/* CONTENEUR PRINCIPAL */
+/* NAVBAR */
+#navbar {
+    width: 100%;
+    margin: 0;
+    padding: 0;
+}
 
+/* CONTENEUR PRINCIPAL */
 .container {
     width: 90%;
     max-width: 1200px;
     margin: 40px auto;
 }
 
-/* TITRE DE LA PAGE */
+/* TITRES */
+h1 {
+    color: #1d5938;
+    margin-bottom: 25px;
+}
 
 .page-header {
     display: flex;
@@ -43,7 +55,6 @@ body {
 }
 
 /* BOUTONS */
-
 .btn-add,
 .btn-submit {
     background-color: #237a48;
@@ -63,7 +74,6 @@ body {
 }
 
 /* TABLEAU */
-
 .table-container {
     background-color: white;
     padding: 20px;
@@ -76,6 +86,7 @@ table {
     width: 100%;
     border-collapse: collapse;
     min-width: 950px;
+    background-color: white;
 }
 
 thead {
@@ -87,7 +98,8 @@ th {
     font-weight: bold;
 }
 
-th, td {
+th,
+td {
     padding: 15px 12px;
     text-align: left;
     border-bottom: 1px solid #e8eee9;
@@ -98,8 +110,7 @@ tbody tr:hover {
     background-color: #f7faf7;
 }
 
-/* BOUTONS D'ACTIONS DU TABLEAU */
-
+/* BOUTONS ACTIONS */
 td button {
     padding: 7px 10px;
     border: none;
@@ -128,8 +139,18 @@ td button:hover {
     opacity: 0.8;
 }
 
-/* MESSAGE VIDE */
+/* SELECT DANS LE TABLEAU */
+td select {
+    padding: 7px;
+    border: 1px solid #d5e1d8;
+    border-radius: 5px;
+    background-color: #f4f8f5;
+    color: #237a48;
+    cursor: pointer;
+    font-size: 12px;
+}
 
+/* MESSAGE VIDE */
 .empty-message {
     text-align: center;
     color: #89958d;
@@ -137,7 +158,6 @@ td button:hover {
 }
 
 /* FORMULAIRE */
-
 .form-container {
     max-width: 700px;
     margin: 20px auto;
@@ -188,8 +208,7 @@ td button:hover {
     gap: 20px;
 }
 
-/* BOUTONS DU FORMULAIRE */
-
+/* BOUTONS FORMULAIRE */
 .form-buttons {
     display: flex;
     justify-content: flex-end;
@@ -210,193 +229,220 @@ td button:hover {
     background-color: #e0e5e1;
 }
 
-/* MESSAGES D'ERREUR */
-
+/* ERREURS */
 .error-message {
     color: #bd3030;
     font-size: 13px;
     margin-top: 10px;
 }
 
+/* MODAL */
+
+/* FENETRE DETAILS FACTURE */
+
+.facture-details {
+    width: 100%;
+    max-width: 1200px; /* Augmenter la largeur */
+    background: #ffffff;
+    padding: 35px;
+    border-radius: 16px;
+    max-height: 90vh;
+    overflow-y: auto;
+    box-sizing: border-box;
+}
+
+/* EN-TETE */
+
+.facture-header {
+    display: flex;
+    justify-content: space-between;
+    align-items: flex-start;
+    gap: 15px;
+}
+
+.facture-label {
+    color: #237a48;
+    font-size: 12px;
+    font-weight: bold;
+    letter-spacing: 2px;
+}
+
+.facture-header h2 {
+    color: #263b2d;
+    margin: 8px 0;
+    font-size: 25px;
+}
+
+.facture-header p {
+    color: #7b8b80;
+    font-size: 13px;
+}
+
+.btn-fermer {
+    border: none;
+    background: #f1f5f2;
+    color: #263b2d;
+    font-size: 25px;
+    width: 35px;
+    height: 35px;
+    border-radius: 8px;
+    cursor: pointer;
+}
+
+.btn-fermer:hover {
+    background: #e1eee5;
+}
+
+.facture-separateur {
+    height: 1px;
+    background: #e5eee7;
+    margin: 22px 0;
+}
+
+/* SECTIONS */
+
+.facture-section {
+    margin-bottom: 25px;
+}
+
+.facture-section h3,
+.facture-card h3 {
+    color: #263b2d;
+    font-size: 16px;
+    margin-bottom: 18px;
+}
+
+/* GRILLE */
+
+.facture-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 18px;
+    margin-bottom: 20px;
+}
+
+.facture-info {
+    display: flex;
+    flex-direction: column;
+    gap: 7px;
+    margin-bottom: 15px;
+    min-width: 0;
+}
+
+.facture-info span {
+    color: #829087;
+    font-size: 13px;
+}
+
+.facture-info strong {
+    color: #263b2d;
+    font-size: 14px;
+    overflow-wrap: anywhere;
+}
+
+/* CARTES */
+
+.facture-card {
+    background: #f7faf7;
+    border: 1px solid #e5eee7;
+    border-radius: 12px;
+    padding: 20px;
+}
+
+/* STATUT */
+
+.facture-statut {
+    color: #237a48 !important;
+}
+
+/* TOTAL */
+
+.facture-total {
+    background: #eaf4ed;
+    border-radius: 12px;
+    padding: 22px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 15px;
+    margin-top: 15px;
+}
+
+.facture-total span {
+    color: #42644d;
+    font-weight: 600;
+}
+
+.facture-total strong {
+    color: #237a48;
+    font-size: 23px;
+}
+
 /* RESPONSIVE */
 
-@media (max-width: 650px) {
+@media (max-width: 600px) {
 
-    .page-header {
+    .facture-details {
+        padding: 20px;
+        width: 95%;
+    }
+
+    .facture-grid {
+        grid-template-columns: 1fr;
+    }
+
+    .facture-total {
         flex-direction: column;
         align-items: flex-start;
     }
 
-    .form-container {
-        padding: 20px;
-    }
-
-    .form-row {
-        flex-direction: column;
-        gap: 0;
-    }
-
-    .form-buttons {
-        flex-direction: column;
-    }
-
-    .btn-cancel,
-    .btn-submit {
-        text-align: center;
-        width: 100%;
+    .facture-header h2 {
+        font-size: 20px;
     }
 }
-
-
-
-
-
-/* FENETRE MODAL */
-
-.modal {
-    display: none;
-    position: fixed;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    background-color: rgba(0, 0, 0, 0.5);
-    justify-content: center;
-    align-items: center;
-    z-index: 1000;
-}
-.modal.active {
-    display: flex;
-}
-
-.modal-content {
-    background-color: white;
-    padding: 30px;
-    border-radius: 12px;
-    width: 90%;
-    max-width: 450px;
-    box-shadow: 0 5px 20px rgba(0, 0, 0, 0.2);
-}
-
-.modal-content h2 {
-    color: #1d5938;
-    margin-bottom: 20px;
-}
-
-.modal-content p {
-    margin-bottom: 15px;
-    font-size: 14px;
-    color: #263b2d;
-}
-
-.modal-content button {
-    background-color: #237a48;
-    color: white;
-    padding: 10px 20px;
-    border: none;
-    border-radius: 7px;
-    cursor: pointer;
-    margin-top: 10px;
-}
-
-.modal-content button:hover {
-    background-color: #185c34;
-}
-
-
-td select {
-    padding: 7px;
-    border: 1px solid #d5e1d8;
-    border-radius: 5px;
-    background-color: #f4f8f5;
-    color: #237a48;
-    cursor: pointer;
-    font-size: 12px;
-}
-
-/*  */
-
 
 /* PAGINATION */
-
 .pagination {
     display: flex;
     justify-content: center;
     align-items: center;
     margin: 25px 0;
+    gap: 5px;
 }
 
-/* Tous les boutons */
 .pagination button {
-    background-color: white;
-    color: #2196F3;
-    border: 1px solid #ddd;
+    background-color: #e5f1e8;
+    color: #237a48;
+    border: none;
     padding: 10px 16px;
-    font-size: 18px;
+    font-size: 14px;
     cursor: pointer;
-    min-width: 45px;
+    min-width: 40px;
+    border-radius: 5px;
     transition: 0.2s;
 }
 
-/* Survol */
 .pagination button:hover:not(:disabled) {
-    background-color: #eaf4ff;
+    background-color: #cfe5d5;
 }
 
-/* Page sélectionnée */
 .pagination button.active {
-    background-color: #2196F3;
+    background-color: #237a48;
     color: white;
-    border-color: #2196F3;
 }
 
-/* Boutons désactivés */
 .pagination button:disabled {
     color: #aaa;
-    background-color: #f5f5f5;
+    background-color: #f0f2f0;
     cursor: not-allowed;
 }
 
-/* Conteneur des numéros */
 #numerosPages {
     display: flex;
+    gap: 5px;
 }
-
-/* Coins arrondis */
-#precedent {
-    border-radius: 10px 0 0 10px;
-}
-
-#suivant {
-    border-radius: 0 10px 10px 0;
-}
-
-/* Responsive */
-@media (max-width: 600px) {
-
-    .pagination button {
-        padding: 8px 12px;
-        font-size: 15px;
-        min-width: 35px;
-    }
-
-    .filtres {
-        flex-direction: column;
-    }
-
-    .filtres input,
-    .filtres select {
-        width: 100%;
-    }
-}
-
-
-
-
-/*  */
 
 /* RECHERCHE ET FILTRES */
-
 .filtres {
     display: flex;
     gap: 15px;
@@ -425,3 +471,182 @@ td select {
     border-color: #237a48;
     box-shadow: 0 0 4px rgba(35, 122, 72, 0.2);
 }
+
+/* RESPONSIVE */
+@media (max-width: 650px) {
+
+    .container {
+        width: 94%;
+        margin: 25px auto;
+    }
+
+    .page-header {
+        flex-direction: column;
+        align-items: flex-start;
+    }
+
+    .form-container {
+        padding: 20px;
+    }
+
+    .form-row {
+        flex-direction: column;
+        gap: 0;
+    }
+
+    .form-buttons {
+        flex-direction: column;
+    }
+
+    .btn-cancel,
+    .btn-submit {
+        text-align: center;
+        width: 100%;
+    }
+
+    .filtres {
+        flex-direction: column;
+    }
+
+    .filtres input,
+    .filtres select {
+        width: 100%;
+    }
+
+    .pagination button {
+        padding: 8px 12px;
+        font-size: 13px;
+        min-width: 35px;
+    }
+
+    .table-container {
+        padding: 10px;
+    }
+}
+
+
+/* MODAL */
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 1000;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.5);
+
+    justify-content: center;
+    align-items: center;
+
+    padding: 20px;
+}
+
+/* OUVRIR LA MODAL */
+.modal.active {
+    display: flex;
+}
+
+
+
+
+.facture-footer {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 25px;
+    padding-top: 20px;
+    border-top: 1px solid #e5eee7;
+}
+
+.btn-retourner {
+    background-color: #237a48;
+    color: white;
+    border: none;
+    padding: 12px 25px;
+    border-radius: 7px;
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+    transition: 0.2s;
+}
+
+.btn-retourner:hover {
+    background-color: #185c34;
+}
+
+
+
+
+/* MODAL */
+.modal {
+    display: none;
+    position: fixed;
+    z-index: 1000;
+    inset: 0;
+    width: 100%;
+    height: 100%;
+    background-color: rgba(0, 0, 0, 0.5);
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+}
+
+/* OUVRIR LA MODAL */
+.modal.active {
+    display: flex;
+}
+
+/* LARGEUR DE LA FENETRE DETAILS */
+.modal .modal-content.facture-details {
+    width: 50vw !important;
+    max-width: 1200px !important;
+    min-width: 0;
+    margin: auto;
+    padding: 35px;
+    background: #ffffff;
+    border-radius: 16px;
+    max-height: 90vh;
+    overflow-y: auto;
+    box-sizing: border-box;
+}
+
+/* PIED DE LA FENETRE */
+.facture-footer {
+    display: flex;
+    justify-content: flex-end;
+    margin-top: 25px;
+    padding-top: 20px;
+    border-top: 1px solid #e5eee7;
+}
+
+.btn-retourner {
+    background-color: #237a48;
+    color: white;
+    border: none;
+    padding: 12px 25px;
+    border-radius: 7px;
+    font-size: 14px;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.btn-retourner:hover {
+    background-color: #185c34;
+}
+
+/* RESPONSIVE */
+@media (max-width: 600px) {
+    .modal {
+        padding: 10px;
+    }
+
+    .modal .modal-content.facture-details {
+        width: 100% !important;
+        padding: 20px;
+    }
+
+    .facture-grid {
+        grid-template-columns: 1fr;
+    }
+}
+

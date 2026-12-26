@@ -100,7 +100,8 @@ async function afficherFacture() {
         );
 
         if (!facture) {
-            throw new Error("Facture introuvable.");
+            afficherMessage("Facture introuvable.", "error");
+            return;
         }
 
         document.getElementById("numero_facture").value = facture.numero_facture;
@@ -112,13 +113,13 @@ async function afficherFacture() {
         document.getElementById("statut").value = facture.statut;
 
     } catch (error) {
-        errorMessage.textContent = error.message;
+        console.error(error);
+        afficherMessage("Erreur lors du chargement de la facture.", "error");
     }
 }
 
 // Modifier la facture
 async function modifierFacture() {
-    errorMessage.textContent = "";
 
     const numero_facture = document.getElementById("numero_facture").value;
     const id_client = Number(document.getElementById("id_client").value);
@@ -128,9 +129,12 @@ async function modifierFacture() {
     const montant_total = Number(document.getElementById("montant_total").value);
     const statut = document.getElementById("statut").value;
 
+    // Vérifier les dates
     if (date_echeance < date_emission) {
-        errorMessage.textContent =
-            "La date d'échéance doit être après la date d'émission.";
+        afficherMessage(
+            "La date d'échéance doit être après la date d'émission.",
+            "error"
+        );
         return;
     }
 
@@ -141,7 +145,8 @@ async function modifierFacture() {
     );
 
     if (index === -1) {
-        throw new Error("Facture introuvable.");
+        afficherMessage("Facture introuvable.", "error");
+        return;
     }
 
     factures[index] = {
@@ -155,10 +160,16 @@ async function modifierFacture() {
         statut: statut
     };
 
+    // Enregistrer dans localStorage
     localStorage.setItem("factures", JSON.stringify(factures));
 
-    alert("Facture modifiée avec succès !");
-    window.location.href = "listFacture.html";
+    // Afficher le message de succès
+    afficherMessage("Facture modifiée avec succès !");
+
+    // Redirection vers la liste
+    setTimeout(function() {
+        window.location.href = "listFacture.html";
+    }, 1500);
 }
 
 // Charger les informations au démarrage
@@ -171,6 +182,7 @@ factureForm.addEventListener("submit", async function(event) {
     try {
         await modifierFacture();
     } catch (error) {
-        errorMessage.textContent = error.message;
+        console.error(error);
+        afficherMessage("Erreur lors de la modification de la facture.", "error");
     }
 });

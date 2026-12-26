@@ -4,37 +4,38 @@
 <head>
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title>Inscription - Freelance Management</title>
+    <title data-i18n="t_inscription">Inscription - Freelance Management</title>
     <link rel="stylesheet" href="../css/auth.css">
 </head>
 <body>
+    <div id="navbar"></div>
 
     <div class="auth-container">
 
         <div class="auth-card register-card">
-            <h1>Freelance Management</h1>
-            <h2>Créer un compte</h2>
-            <p>Rejoignez notre plateforme</p>
+            <h1 data-i18n="app">Freelance Management</h1>
+            <h2 data-i18n="creer_compte_titre">Créer un compte</h2>
+            <p data-i18n="rejoindre">Rejoignez notre plateforme</p>
 
             <form id="registerForm">
 
                 <div class="form-group">
-                    <label for="name">Nom complet</label>
+                    <label for="name" data-i18n="nom_complet">Nom complet</label>
                     <input type="text" id="name" required>
                 </div>
 
                 <div class="form-group">
-                    <label for="email">Adresse e-mail</label>
+                    <label for="email" data-i18n="email">Adresse e-mail</label>
                     <input type="email" id="email" required>
                 </div>
 
                 <div class="form-group">
-                    <label for="password">Mot de passe</label>
+                    <label for="password" data-i18n="mdp">Mot de passe</label>
                     <input type="password" id="password" required>
                 </div>
 
                 <div class="form-group">
-                    <label for="confirmPassword">
+                    <label for="confirmPassword" data-i18n="confirmer_mdp">
                         Confirmer le mot de passe
                     </label>
                     <input
@@ -46,20 +47,23 @@
 
                 <p id="errorMessage"></p>
 
-                <button type="submit">Créer mon compte</button>
+                <button type="submit" data-i18n="creer_mon_compte">Créer mon compte</button>
 
             </form>
 
             <p class="auth-link">
-                Vous avez déjà un compte ?
-                <a href="login.html">Se connecter</a>
+                <span data-i18n="deja_compte">Vous avez déjà un compte ?</span>
+                <a href="login.html" data-i18n="se_connecter">Se connecter</a>
             </p>
 
         </div>
 
     </div>
 
+    <script src="../js/i18n.js"></script>
     <script src="../js/user.js"></script>
+    <script src="../js/alert.js"></script>
 <script src="../js/auth.js"></script>
+
 </body>
 </html>

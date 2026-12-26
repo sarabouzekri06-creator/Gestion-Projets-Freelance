@@ -1,7 +1,30 @@
+// Récupérer les projets
+async function getProjets() {
+
+    let projets = localStorage.getItem("projets");
+
+    if (projets != null) {
+        return JSON.parse(projets);
+    }
+
+    const resp = await fetch("/Gestion-Projets-Freelance/data/projet.json");
+
+    if (!resp.ok) {
+        throw new Error("Erreur de chargement des projets");
+    }
+
+    projets = await resp.json();
+
+    localStorage.setItem("projets", JSON.stringify(projets));
+
+    return projets;
+}
 
 
 
+// Récupérer les clients
 async function getClients() {
+
     let clients = localStorage.getItem("clients");
 
     if (clients != null) {
@@ -15,83 +38,69 @@ async function getClients() {
     }
 
     clients = await resp.json();
+
     localStorage.setItem("clients", JSON.stringify(clients));
 
     return clients;
 }
 
-// 1. Récupérer les projets
-async function getProjets() {
 
-    let projets = localStorage.getItem("projets");
-
-    if (projets != null) {
-        return JSON.parse(projets);
-    }
-
-    const resp = await fetch("/Gestion-Projets-Freelance/data/projet.json");
-
-    if (resp.ok) {
-        projets = await resp.json();
-
-        localStorage.setItem("projets", JSON.stringify(projets));
-
-        return projets;
-    } else {
-        throw new Error("Erreur de chargement des projets");
-    }
-}
+// Récupérer l'ID depuis l'URL
+const params = new URLSearchParams(window.location.search);
+const id = Number(params.get("id"));
 
 
-// 2. Récupérer l'ID depuis l'URL
-const id = Number(window.location.search.split("=")[1]);
-
-
-// 3. Charger les informations du projet dans le formulaire
+// Charger les informations du projet
 async function chargerProjet() {
-const select=document.getElementById('id_client')
-
 
     try {
-        let projets = await getProjets();
-        let client = await getClients();
 
-        client.forEach(c => {
-            const option=document.createElement('option')
-            option.value=c.id_client;
-            option.textContent=c.nom;
-            select.append(option)
+        const projets = await getProjets();
+        const clients = await getClients();
+
+        const select = document.getElementById("id_client");
+
+        // Remplir la liste des clients
+        clients.forEach(client => {
+
+            const option = document.createElement("option");
+
+            option.value = client.id_client;
+            option.textContent = client.nom;
+
+            select.appendChild(option);
+
         });
 
+        // Chercher le projet
         const projet = projets.find(p => Number(p.id_projet) === id);
 
-        if (projet) {
-
-            document.getElementById("titre").value = projet.titre;
-            document.getElementById("description").value = projet.description;
-            select.value = projet.id_client;
-            document.getElementById("budget").value = projet.budget;
-            document.getElementById("date_debut").value = projet.date_debut;
-            document.getElementById("date_fin").value = projet.date_fin;
-            document.getElementById("statut").value = projet.statut;
-            document.getElementById("priorite").value = projet.priorite;
-
-        } else {
-            alert("Projet introuvable");
+        if (!projet) {
+            afficherMessage(t("projet_introuvable"), "error");
+            return;
         }
 
+        // Remplir les champs
+        document.getElementById("titre").value = projet.titre;
+        document.getElementById("description").value = projet.description;
+        select.value = projet.id_client;
+        document.getElementById("budget").value = projet.budget;
+        document.getElementById("date_debut").value = projet.date_debut;
+        document.getElementById("date_fin").value = projet.date_fin;
+        document.getElementById("statut").value = projet.statut;
+        document.getElementById("priorite").value = projet.priorite;
+
     } catch (error) {
+
         console.error(error);
-        alert("Erreur lors du chargement du projet");
+        afficherMessage(t("err_chargement"), "error");
+
     }
 }
 
-
-// Appeler la fonction au chargement de la page
 chargerProjet();
 
 
-// 4. Modifier le projet
 const form = document.getElementById("modifierProjetForm");
 
 form.addEventListener("submit", async function(event) {
@@ -105,7 +114,16 @@ form.addEventListener("submit", async function(event) {
         const projet = projets.find(p => Number(p.id_projet) === id);
 
         if (!projet) {
-            alert("Projet introuvable");
+            afficherMessage(t("projet_introuvable"), "error");
+            return;
+        }
+
+        const date_debut = document.getElementById("date_debut").value;
+        const date_fin = document.getElementById("date_fin").value;
+
+        // Vérifier les dates
+        if (date_debut > date_fin) {
+            afficherMessage(t("date_invalide"), "error");
             return;
         }
 
@@ -116,8 +134,8 @@ form.addEventListener("submit", async function(event) {
             description: document.getElementById("description").value,
             id_client: Number(document.getElementById("id_client").value),
             budget: Number(document.getElementById("budget").value),
-            date_debut: document.getElementById("date_debut").value,
-            date_fin: document.getElementById("date_fin").value,
+            date_debut: date_debut,
+            date_fin: date_fin,
             statut: document.getElementById("statut").value,
             priorite: document.getElementById("priorite").value
 
@@ -126,14 +144,15 @@ form.addEventListener("submit", async function(event) {
         // Enregistrer dans localStorage
         localStorage.setItem("projets", JSON.stringify(projets));
 
-        alert("Projet modifié avec succès");
+        afficherMessage(t("projet_modifie"));
 
-        // Retour à la liste des projets
-        window.location.href = "listProjet.html";
+        setTimeout(function() {
+            window.location.href = "listProjet.html";
+        }, 1500);
 
     } catch (error) {
         console.error(error);
-        alert("Erreur lors de la modification");
+        afficherMessage(t("err_modif"), "error");
     }
 
 });

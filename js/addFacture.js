@@ -109,7 +109,7 @@ async function chargerListes() {
     } catch (error) {
 
         console.log(error);
-        errorMessage.textContent = "Erreur lors du chargement des clients et projets.";
+        afficherMessage("Erreur lors du chargement des clients et projets.", "error");
 
     }
 }
@@ -143,7 +143,7 @@ factureForm.addEventListener("submit", async function(event) {
 
         // Vérifier les dates
         if (dateEcheance < dateEmission) {
-            errorMessage.textContent = "La date d'échéance doit être après la date d'émission.";
+            afficherMessage("La date d'échéance doit être après la date d'émission.", "error");
             return;
         }
 
@@ -165,13 +165,18 @@ factureForm.addEventListener("submit", async function(event) {
         // Enregistrer dans localStorage
         localStorage.setItem("factures", JSON.stringify(factures));
 
+        // Afficher le message de succès
+        afficherMessage("Facture ajoutée avec succès !");
+
         // Redirection vers la liste
-        window.location.href = "listFacture.html";
+        setTimeout(function() {
+            window.location.href = "listFacture.html";
+        }, 1500);
 
     } catch (error) {
 
         console.log(error);
-        errorMessage.textContent = "Erreur lors de l'ajout de la facture.";
+        afficherMessage("Erreur lors de l'ajout de la facture.", "error");
 
     }
 

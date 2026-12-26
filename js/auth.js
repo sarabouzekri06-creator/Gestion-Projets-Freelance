@@ -1,33 +1,28 @@
-///LOGIN
+
+// ======================
+// LOGIN
+// ======================
+
 const loginForm = document.getElementById("loginForm");
 
 if (loginForm) {
-
     loginForm.addEventListener("submit", async function(event) {
-
         event.preventDefault();
 
         const email = document.getElementById("email").value.trim().toLowerCase();
         const password = document.getElementById("password").value;
 
-        const errorMessage = document.getElementById("errorMessage");
-
         try {
-
             await verifiezUser();
 
-            //recuperer users
-            const users = getUser();
+            const users = await getUser();
 
-            
             const user = users.find(function(u) {
                 return u.email.toLowerCase() === email &&
                        u.password === password;
             });
 
             if (user) {
-
-                // Enregistrer la session sans le mot de passe
                 const currentUser = {
                     id: user.id,
                     email: user.email,
@@ -39,115 +34,102 @@ if (loginForm) {
                     JSON.stringify(currentUser)
                 );
 
-                // Redirection vers compt
-                window.location.href = "navbar.html";
+                afficherMessage("Connexion réussie ! Bienvenue.", "success");
+
+                setTimeout(function() {
+                    window.location.href = "navbar.html";
+                }, 1500);
 
             } else {
-
-                errorMessage.textContent =
-                    "Email ou mot de passe incorrect.";
-
+                afficherMessage(
+                    "Email ou mot de passe incorrect.",
+                    "error"
+                );
             }
 
         } catch (error) {
+            console.error("ERREUR LOGIN :", error);
 
-           errorMessage.textContent = error.message;
-
-           console.error("ERREUR LOGIN :", error);
-
+            afficherMessage(
+                "Une erreur est survenue pendant la connexion.",
+                "error"
+            );
         }
-
     });
-
 }
 
 
+// ======================
 // INSCRIPTION
-
+// ======================
 
 const registerForm = document.getElementById("registerForm");
 
 if (registerForm) {
-
     registerForm.addEventListener("submit", async function(event) {
-
         event.preventDefault();
 
         const name = document.getElementById("name").value.trim();
         const email = document.getElementById("email").value.trim().toLowerCase();
         const password = document.getElementById("password").value;
-        const confirmPassword =
-            document.getElementById("confirmPassword").value;
-
-        const errorMessage = document.getElementById("errorMessage");
-
-        errorMessage.textContent = "";
+        const confirmPassword = document.getElementById("confirmPassword").value;
 
         try {
-
             await verifiezUser();
 
-            const users = getUser();
+            const users = await getUser();
+
+            if (name === "" || email === "" || password === "" || confirmPassword === "") {
+                afficherMessage("Veuillez remplir tous les champs.", "error");
+                return;
+            }
 
             if (password !== confirmPassword) {
-
-                errorMessage.textContent =
-                    "Les mots de passe ne correspondent pas.";
-
+                afficherMessage("Les mots de passe ne correspondent pas.", "error");
                 return;
             }
 
-            // Vérifier la longueur du mdp
             if (password.length < 6) {
-
-                errorMessage.textContent =
-                    "Le mot de passe doit contenir au moins 6 caractères.";
-
+                afficherMessage("Le mot de passe doit contenir au moins 6 caractères.", "error");
                 return;
             }
 
-            // Vérifier si l'email existe déjà
             const verifierEmail = users.find(function(u) {
                 return u.email.toLowerCase() === email;
             });
 
             if (verifierEmail) {
-
-                errorMessage.textContent =
-                    "Cette adresse email existe déjà.";
-
+                afficherMessage("Cette adresse email existe déjà.", "error");
                 return;
             }
 
-            // Créer le nouvel utilisateur
             const newUser = {
                 id: Date.now(),
                 name: name,
                 email: email,
-                password: password,
+                password: password
             };
 
-            // Ajouter l'utilisateur au tableau
             users.push(newUser);
 
-            // Sauvegarder les utilisateurs
-            saveUser(users);
+            await saveUser(users);
 
-            // Message de confirmation
-            alert("Votre compte a été créé avec succès !");
+            afficherMessage(
+                "Votre compte a été créé avec succès !",
+                "success"
+            );
 
-            // Redirection vers la connexion
-            window.location.href = "login.html";
+            setTimeout(function() {
+                window.location.href = "login.html";
+            }, 1500);
 
         } catch (error) {
+            console.error("ERREUR INSCRIPTION :", error);
 
-            errorMessage.textContent =
-                "Une erreur est survenue pendant l'inscription.";
-
-            console.error(error);
-
+            afficherMessage(
+                "Une erreur est survenue pendant l'inscription.",
+                "error"
+            );
         }
-
     });
-
 }

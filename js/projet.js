@@ -4,7 +4,6 @@ const emptyMessage = document.getElementById("emptyMessage");
 const rechercheProjet = document.getElementById("rechercheProjet");
 const filtreStatut = document.getElementById("filtreStatut");
 const filtreClient = document.getElementById("filtreClient");
-const filtrePriorite = document.getElementById("filtrePriorite");
 const triBudget = document.getElementById("triBudget");
 
 let ordreTri = "croissant";
@@ -107,9 +106,7 @@ function afficherProjets() {
     const recherche = rechercheProjet.value.toLowerCase().trim();
 
     const statut = filtreStatut.value;
-    const priorite = filtrePriorite.value;
     const client = filtreClient.value;
-
 
     // Filtrer les projets
 
@@ -123,25 +120,16 @@ function afficherProjets() {
 
         const titre = String(projet.titre).toLowerCase();
 
-
         // Recherche par titre ou nom du client
 
         const rechercheValide =
             titre.includes(recherche) ||
             nomClient.includes(recherche);
 
-
         // Filtre par statut
 
         const statutValide =
             statut === "" || projet.statut === statut;
-
-
-        // Filtre par priorité
-
-        const prioriteValide =
-            priorite === "" || projet.priorite === priorite;
-
 
         // Filtre par client
 
@@ -149,33 +137,27 @@ function afficherProjets() {
             client === "" ||
             Number(projet.id_client) === Number(client);
 
-
         return rechercheValide &&
                statutValide &&
-               prioriteValide &&
                clientValide;
 
     });
 
-
     // 6. Trier par budget
 
-   // Trier par budget
+    if (ordreTri === "croissant") {
 
-if (ordreTri === "croissant") {
+        projetsFiltres.sort((a, b) => {
+            return Number(a.budget) - Number(b.budget);
+        });
 
-    projetsFiltres.sort((a, b) => {
-        return Number(a.budget) - Number(b.budget);
-    });
+    } else {
 
-} else {
+        projetsFiltres.sort((a, b) => {
+            return Number(b.budget) - Number(a.budget);
+        });
 
-    projetsFiltres.sort((a, b) => {
-        return Number(b.budget) - Number(a.budget);
-    });
-
-}
-
+    }
 
     // 7. Pagination
 
@@ -192,22 +174,20 @@ if (ordreTri === "croissant") {
         debut + nombreParPage
     );
 
-
     // 8. Vider le tableau
 
     projetsTable.innerHTML = "";
 
-
     if (projetsFiltres.length === 0) {
 
-        emptyMessage.textContent = "Aucun projet disponible.";
+        dire(emptyMessage, "aucun_projet");
 
     } else {
 
+        delete emptyMessage.dataset.i18n;
         emptyMessage.textContent = "";
 
     }
-
 
     // 9. Afficher les projets dans le tableau
 
@@ -225,38 +205,65 @@ if (ordreTri === "croissant") {
 
         const clientProjet = trouverClient(projet.id_client);
 
-        tdClient.textContent = clientProjet
-            ? clientProjet.nom
-            : "Client introuvable";
+        if (clientProjet) {
+            tdClient.textContent = clientProjet.nom;
+        } else {
+            dire(tdClient, "client_inconnu");
+        }
 
         const tdBudget = document.createElement("td");
         tdBudget.textContent = projet.budget + " DH";
 
         const tdStatut = document.createElement("td");
-        tdStatut.textContent = projet.statut;
 
+const selectStatut = document.createElement("select");
+
+["En attente", "En cours", "Terminé", "Annulé"].forEach(valeur => {
+
+    const option = document.createElement("option");
+
+    option.value = valeur;          // valeur enregistrée
+    dire(option, CLES[valeur]);     // texte traduit
+
+    selectStatut.appendChild(option);
+
+});
+
+selectStatut.value = projet.statut;
+
+selectStatut.addEventListener("change", function() {
+
+    projet.statut = selectStatut.value;
+
+    localStorage.setItem("projets", JSON.stringify(listeProjets));
+
+    afficherProjets();
+
+    afficherMessage(t("projet_modifie"));
+
+});
+
+tdStatut.appendChild(selectStatut);
 
         // Boutons d'action
 
         const tdActions = document.createElement("td");
 
-
         // Bouton Voir
 
         const btnVoir = document.createElement("button");
 
-        btnVoir.textContent = "Voir";
+        dire(btnVoir, "voir");
 
         btnVoir.addEventListener("click", function() {
             voirProjet(projet);
         });
 
-
         // Bouton Modifier
 
         const btnModifier = document.createElement("button");
 
-        btnModifier.textContent = "Modifier";
+        dire(btnModifier, "modifier");
 
         btnModifier.addEventListener("click", function() {
 
@@ -265,12 +272,11 @@ if (ordreTri === "croissant") {
 
         });
 
-
         // Bouton Supprimer
 
         const btnSupprimer = document.createElement("button");
 
-        btnSupprimer.textContent = "Supprimer";
+        dire(btnSupprimer, "supprimer");
 
         btnSupprimer.addEventListener("click", function() {
 
@@ -278,9 +284,18 @@ if (ordreTri === "croissant") {
 
         });
 
+        const btnAjouterTache = document.createElement("button");
 
-        tdActions.append(btnVoir, btnModifier, btnSupprimer);
+        dire(btnAjouterTache, "tache");
 
+        btnAjouterTache.addEventListener("click", function() {
+
+            window.location.href =
+                "ajouterTache.html?id=" + projet.id_projet;
+
+        });
+
+        tdActions.append(btnVoir, btnModifier, btnSupprimer,btnAjouterTache);
 
         // Ajouter les cellules dans la ligne
 
@@ -296,7 +311,6 @@ if (ordreTri === "croissant") {
         projetsTable.appendChild(ligne);
 
     });
-
 
     // 10. Afficher les numéros des pages
 
@@ -324,7 +338,6 @@ if (ordreTri === "croissant") {
 
     }
 
-
     // Activer et désactiver les boutons
 
     precedent.disabled = pageActuelle === 1;
@@ -337,27 +350,26 @@ if (ordreTri === "croissant") {
 
 // 11. Supprimer un projet
 
-function supprimerProjet(id) {
+async function supprimerProjet(id) {
 
-    if (confirm("Voulez-vous vraiment supprimer ce projet ?")) {
+    const confirmation = await demanderConfirmation(
+        t("confirm_suppr")
+    );
 
-        listeProjets = listeProjets.filter(projet => {
-
-            return Number(projet.id_projet) !== Number(id);
-
-        });
-
-        localStorage.setItem(
-            "projets",
-            JSON.stringify(listeProjets)
-        );
-
-        afficherProjets();
-
+    if (!confirmation) {
+        return;
     }
 
-}
+    listeProjets = listeProjets.filter(function(projet) {
+        return Number(projet.id_projet) !== Number(id);
+    });
 
+    localStorage.setItem("projets", JSON.stringify(listeProjets));
+
+    afficherProjets();
+
+    afficherMessage(t("projet_supprime"));
+}
 
 // 12. Voir les détails d'un projet
 
@@ -372,8 +384,14 @@ function voirProjet(projet) {
     document.getElementById("detailDescription").textContent =
         projet.description;
 
-    document.getElementById("detailClient").textContent =
-        clientProjet ? clientProjet.nom : "Client introuvable";
+    const detailClient = document.getElementById("detailClient");
+
+    if (clientProjet) {
+        delete detailClient.dataset.i18n;
+        detailClient.textContent = clientProjet.nom;
+    } else {
+        dire(detailClient, "client_inconnu");
+    }
 
     document.getElementById("detailBudget").textContent =
         projet.budget + " DH";
@@ -384,11 +402,11 @@ function voirProjet(projet) {
     document.getElementById("detailFin").textContent =
         projet.date_fin;
 
-    document.getElementById("detailStatut").textContent =
-        projet.statut;
+    dire(document.getElementById("detailStatut"),
+        CLES[projet.statut] || projet.statut);
 
-    document.getElementById("detailPriorite").textContent =
-        projet.priorite;
+    dire(document.getElementById("detailPriorite"),
+        CLES[projet.priorite] || projet.priorite);
 
     modalProjet.style.display = "flex";
 
@@ -402,6 +420,14 @@ fermerModal.addEventListener("click", function() {
     modalProjet.style.display = "none";
 
 });
+
+const btnRetourner = document.getElementById("btnRetourner");
+
+if (btnRetourner) {
+    btnRetourner.addEventListener("click", function() {
+        modalProjet.style.display = "none";
+    });
+}
 
 modalProjet.addEventListener("click", function(event) {
 
@@ -438,22 +464,14 @@ filtreClient.addEventListener("change", function() {
 
 });
 
-filtrePriorite.addEventListener("change", function() {
-
-    pageActuelle = 1;
-
-    afficherProjets();
-
-});
-
 triBudget.addEventListener("click", function() {
 
     if (ordreTri === "croissant") {
         ordreTri = "decroissant";
-        triBudget.textContent = "Budget ↓";
+        dire(triBudget, "tri_desc");
     } else {
         ordreTri = "croissant";
-        triBudget.textContent = "Budget ↑";
+        dire(triBudget, "tri_asc");
     }
 
     pageActuelle = 1;
@@ -507,8 +525,7 @@ async function initialiser() {
 
         console.error(error);
 
-        emptyMessage.textContent =
-            "Erreur lors du chargement des projets ou des clients.";
+        dire(emptyMessage, "err_chargement");
 
     }
 

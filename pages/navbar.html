@@ -17,16 +17,25 @@
     </a>
 
     <div class="nav-links">
-         <a href="/Gestion-Projets-Freelance/pages/dashboard.html">Accueil</a>
+         <a href="/Gestion-Projets-Freelance/dashboard.html" data-i18n="accueil">Accueil</a>
 
-        <a href="/Gestion-Projets-Freelance/pages/projet/listProjet.html">Projets</a>
+        <a href="/Gestion-Projets-Freelance/pages/projet/listProjet.html" data-i18n="projets">Projets</a>
 
-        <a href="/Gestion-Projets-Freelance/pages/projet/projet-form.html">Ajouter un projet</a>
+        <a href="/Gestion-Projets-Freelance/pages/projet/projet-form.html" data-i18n="ajouter_projet">Ajouter un projet</a>
 
-        <a href="/Gestion-Projets-Freelance/pages/facture/listFacture.html">Factures</a>
+        <a href="/Gestion-Projets-Freelance/pages/facture/listFacture.html" data-i18n="factures">Factures</a>
 
     </div>
 
+
+    
+    <div class="language-container">
+        <select id="languageSelect" aria-label="Choisir la langue">
+            <option value="fr">🇫🇷 Français</option>
+            <option value="ar">🇲🇦 العربية</option>
+            <option value="en">🇬🇧 English</option>
+        </select>
+    </div>
     <div class="account-container">
 
         <button id="accountBtn" class="account-circle">
@@ -46,11 +55,11 @@
 
             <hr>
 
-            <button id="editNameBtn" class="account-action">
+            <button id="editNameBtn" class="account-action" data-i18n="modifier_nom">
                 Modifier le nom
             </button>
 
-            <button id="logoutBtn" class="logout-btn">
+            <button id="logoutBtn" class="logout-btn" data-i18n="deconnexion">
                 Déconnexion
             </button>
 
@@ -65,15 +74,15 @@
 
     <div class="edit-name-content">
 
-        <h2>Modifier mon nom</h2>
+        <h2 data-i18n="modifier_mon_nom">Modifier mon nom</h2>
 
         <form id="editNameForm">
-            <label for="newName">Nouveau nom</label>
+            <label for="newName" data-i18n="nouveau_nom">Nouveau nom</label>
             <input type="text" id="newName" required>
 
             <div class="edit-buttons">
-                <button type="button" id="cancelEdit">Annuler</button>
-                <button type="submit">Enregistrer</button>
+                <button type="button" id="cancelEdit" data-i18n="annuler">Annuler</button>
+                <button type="submit" data-i18n="enregistrer">Enregistrer</button>
             </div>
         </form>
 
