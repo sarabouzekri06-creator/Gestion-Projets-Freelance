@@ -361,3 +361,19 @@ tr:hover td {
 
 .btn-modifier { background: #fef3c7; border-color: #fef3c7; color: #92400e; }
 .btn-supprimer { background: #fee2e2; border-color: #fee2e2; color: #b91c1c; }
+
+
+/* ===== Footer toujours en bas ===== */
+body {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.contenu {
+  width: 100%;
+}
+
+.footer {
+  margin-top: auto;
+}

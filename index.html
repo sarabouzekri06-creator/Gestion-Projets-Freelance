@@ -142,6 +142,27 @@
     color: #555;
   }
 
+  /* ===== Icônes ===== */
+  .icone {
+    display: inline-flex;
+    justify-content: center;
+    align-items: center;
+    width: 56px;
+    height: 56px;
+    border-radius: 50%;
+    background-color: #e8f7ee;
+  }
+
+  .icone svg {
+    width: 28px;
+    height: 28px;
+    fill: none;
+    stroke: #16a34a;
+    stroke-width: 1.8;
+    stroke-linecap: round;
+    stroke-linejoin: round;
+  }
+
   /* ===== Section verte (étapes) ===== */
   .vert {
     background-color: #16a34a;
@@ -185,9 +206,8 @@
     <div class="logo">Free<span>bird</span></div>
 
     <div>
-      <!-- Changez connexion.html et inscription.html par vos vraies pages -->
-      <a href="connexion.html" class="btn btn-contour">Se connecter</a>
-      <a href="inscription.html" class="btn btn-rouge">S'inscrire</a>
+      <a href="pages/login.html" class="btn btn-contour">Se connecter</a>
+      <a href="pages/inscription.html" class="btn btn-rouge">S'inscrire</a>
     </div>
   </div>
 
@@ -199,8 +219,8 @@
       Freebird réunit vos projets, vos clients et vos délais au même endroit.
       Moins d'administratif, plus de temps pour ce que vous aimez faire.
     </p>
-    <a href="inscription.html" class="btn btn-vert">Commencer gratuitement</a>
-    <a href="connexion.html" class="btn btn-contour">J'ai déjà un compte</a>
+    <a href="pages/inscription.html" class="btn btn-vert">Commencer gratuitement</a>
+    <a href="pages/login.html" class="btn btn-contour">J'ai déjà un compte</a>
   </div>
 
   <!-- ===== FONCTIONNALITÉS ===== -->
@@ -209,17 +229,20 @@
 
     <div class="cartes">
       <div class="carte">
-        <h3>📋 Suivi de projets</h3>
+        <div class="icone"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="5" y="4" width="14" height="17" rx="2"/><path d="M9 4V3h6v1M9 10h6M9 14h6M9 18h3"/></svg></div>
+        <h3>Suivi de projets</h3>
         <p>Créez vos projets, ajoutez des tâches et suivez leur avancement.</p>
       </div>
 
       <div class="carte">
-        <h3>🤝 Gestion des clients</h3>
+        <div class="icone"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="9" cy="8" r="3"/><path d="M3 20c0-3.5 2.5-6 6-6s6 2.5 6 6"/><circle cx="17" cy="9" r="2.5"/><path d="M16 14c3 0 5 2.2 5 5"/></svg></div>
+        <h3>Gestion des clients</h3>
         <p>Gardez toutes les informations de vos clients au même endroit.</p>
       </div>
 
       <div class="carte">
-        <h3>⏰ Délais et rappels</h3>
+        <div class="icone"><svg viewBox="0 0 24 24" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/></svg></div>
+        <h3>Délais et rappels</h3>
         <p>Ne ratez plus jamais une date de livraison.</p>
       </div>
     </div>
@@ -251,8 +274,8 @@
   <div class="final">
     <h2>Prêt à prendre votre envol ?</h2>
     <p>Rejoignez Freebird dès aujourd'hui.</p>
-    <a href="inscription.html" class="btn btn-rouge">Créer mon compte</a>
-    <a href="connexion.html" class="btn btn-contour">Se connecter</a>
+    <a href="pages/inscription.html" class="btn btn-rouge">Créer mon compte</a>
+    <a href="pages/login.html" class="btn btn-contour">Se connecter</a>
   </div>
 
   <!-- ===== PIED DE PAGE ===== -->

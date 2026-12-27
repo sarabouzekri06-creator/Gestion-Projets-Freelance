@@ -16,6 +16,27 @@
     <p class="sous-titre">Vue d'ensemble de votre activité freelance.</p>
     <button id="btn-reset">Réinitialiser</button>
 
+    <div class="filtres">
+      <label>Période :
+        <select id="filtre-periode">
+          <option value="tout">Tout</option>
+          <option value="jour">Aujourd'hui</option>
+          <option value="semaine">Cette semaine</option>
+          <option value="mois">Ce mois</option>
+          <option value="annee">Cette année</option>
+        </select>
+      </label>
+      <label>Priorité :
+        <select id="filtre-priorite">
+          <option value="toutes">Toutes</option>
+          <option value="Haute">Haute</option>
+          <option value="Moyenne">Moyenne</option>
+          <option value="Basse">Basse</option>
+        </select>
+      </label>
+        <a href="ajouterClient.html" class="btn-ajouter">+ client</a>
+    </div>
+
     <div class="cartes" id="cartes"></div>
 
     <div class="graphiques">
@@ -29,6 +50,7 @@
   <div class="footer">© 2026 Freebird – Tous droits réservés</div>
 
   <script src="js/i18n.js"></script>
+   <script src="js/i18n-pages.js"></script>
   <script src="js/navbar.js"></script>
   <script type="module" src="dashboard.js"></script>
   <script src="js/data.js"></script>

@@ -214,3 +214,99 @@ h1 {
     margin-right: 6px;
   }
 }
+
+
+/* ===== Filtres ===== */
+.filtres {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 20px;
+  background-color: white;
+  border: 1px solid #e0e0e0;
+  border-radius: 12px;
+  padding: 15px 20px;
+  margin: 15px 0 20px;
+}
+
+.filtres label {
+  display: flex;
+  align-items: center;
+  gap: 8px;
+  font-size: 14px;
+  font-weight: bold;
+  color: #666;
+}
+
+.filtres select {
+  padding: 8px 14px;
+  border: 2px solid #16a34a;
+  border-radius: 25px;
+  background-color: white;
+  font-size: 14px;
+  cursor: pointer;
+}
+
+/* ===== Bouton Réinitialiser ===== */
+#btn-reset {
+  padding: 9px 20px;
+  border: 2px solid #16a34a;
+  border-radius: 25px;
+  background: none;
+  color: #16a34a;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+#btn-reset:hover {
+  background-color: #16a34a;
+  color: white;
+}
+
+
+/* ===== Bouton Nouveau client ===== */
+.btn-ajouter {
+  display: inline-block;
+  padding: 9px 20px;
+  margin-left: auto;
+  border-radius: 25px;
+  background-color: #16a34a;
+  color: white;
+  font-size: 14px;
+  font-weight: bold;
+}
+
+.btn-ajouter:hover {
+  opacity: 0.8;
+}
+
+/* ===== Footer toujours en bas ===== */
+body {
+  min-height: 100vh;
+  display: flex;
+  flex-direction: column;
+}
+
+.contenu {
+  width: 100%;
+}
+
+.footer {
+  margin-top: auto;
+}
+
+/* ===== Icônes des cartes ===== */
+.carte .titre .icone {
+  width: 22px;
+  height: 22px;
+  margin-right: 8px;
+  vertical-align: middle;
+  fill: none;
+  stroke: #16a34a;
+  stroke-width: 1.8;
+  stroke-linecap: round;
+  stroke-linejoin: round;
+}
+
+.carte.rouge .titre .icone {
+  stroke: #e11d48;
+}

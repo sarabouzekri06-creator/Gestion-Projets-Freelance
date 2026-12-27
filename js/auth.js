@@ -37,7 +37,7 @@ if (loginForm) {
                 afficherMessage("Connexion réussie ! Bienvenue.", "success");
 
                 setTimeout(function() {
-                    window.location.href = "navbar.html";
+                    window.location.href = "/Gestion-Projets-Freelance/dashboard.html";
                 }, 1500);
 
             } else {

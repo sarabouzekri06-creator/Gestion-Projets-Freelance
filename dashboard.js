@@ -93,6 +93,20 @@ const GRIS   = "#94a3b8";
 /* =====================================================
    5. LES 6 CARTES
    ===================================================== */
+// Les icônes des cartes (dessins SVG)
+function icone(dessin) {
+  return '<svg class="icone" viewBox="0 0 24 24">' + dessin + '</svg>';
+}
+
+const ICONES = {
+  clients: '<circle cx="9" cy="8" r="3"/><path d="M3 20c0-3.5 2.5-6 6-6s6 2.5 6 6"/><circle cx="17" cy="9" r="2.5"/><path d="M16 14c3 0 5 2.2 5 5"/>',
+  projets: '<path d="M3 6h6l2 2h10v11H3z"/>',
+  taches: '<circle cx="12" cy="12" r="9"/><path d="M8 12l3 3 5-6"/>',
+  facture: '<path d="M6 3h12v18l-3-2-3 2-3-2-3 2z"/><path d="M9 8h6M9 12h6"/>',
+  argent: '<rect x="3" y="6" width="18" height="12" rx="2"/><circle cx="12" cy="12" r="3"/>',
+  attente: '<circle cx="12" cy="12" r="9"/><path d="M12 7v5l3 2"/>'
+};
+
 function afficherCartes(clients, projets, taches, factures, paiements) {
 
   // Calculs
@@ -108,12 +122,12 @@ function afficherCartes(clients, projets, taches, factures, paiements) {
 
   // Les 6 cartes : titre, valeur, détail, couleur de la bande
   const cartes = [
-    { titre: "👥 Clients",           valeur: clients.length,        detail: "clients enregistrés",              couleur: "vert" },
-    { titre: "📋 Projets en cours",  valeur: projetsEnCours,        detail: "sur " + projets.length + " projets au total", couleur: "rouge" },
-    { titre: "✅ Tâches à terminer",  valeur: tachesRestantes,       detail: tachesTerminees + " tâches terminées",        couleur: "vert" },
-    { titre: "🧾 Total facturé",     valeur: dh(totalFacture),      detail: factures.length + " factures émises",         couleur: "rouge" },
-    { titre: "💰 Total encaissé",    valeur: dh(totalEncaisse),     detail: "paiements confirmés",              couleur: "vert" },
-    { titre: "⏳ Reste à payer",     valeur: dh(resteAPayer),       detail: "montant encore dû par les clients", couleur: "rouge" }
+    { titre: icone(ICONES.clients) + "Clients",           valeur: clients.length,        detail: "clients enregistrés",              couleur: "vert" },
+    { titre: icone(ICONES.projets) + "Projets en cours",  valeur: projetsEnCours,        detail: "sur " + projets.length + " projets au total", couleur: "rouge" },
+    { titre: icone(ICONES.taches) + "Tâches à terminer",  valeur: tachesRestantes,       detail: tachesTerminees + " tâches terminées",        couleur: "vert" },
+    { titre: icone(ICONES.facture) + "Total facturé",     valeur: dh(totalFacture),      detail: factures.length + " factures émises",         couleur: "rouge" },
+    { titre: icone(ICONES.argent) + "Total encaissé",    valeur: dh(totalEncaisse),     detail: "factures payées",                 couleur: "vert" },
+    { titre: icone(ICONES.attente) + "Reste à payer",     valeur: dh(resteAPayer),       detail: "montant encore dû par les clients", couleur: "rouge" }
   ];
 
   // On fabrique le HTML de chaque carte
@@ -323,21 +337,69 @@ function paiementsParMois(paiements) {
 
 
 /* =====================================================
+   FILTRES DYNAMIQUES
+   ===================================================== */
+
+// Date au format "2026-12-27"
+function texteDate(d) {
+  const mois = String(d.getMonth() + 1).padStart(2, "0");
+  const jour = String(d.getDate()).padStart(2, "0");
+  return d.getFullYear() + "-" + mois + "-" + jour;
+}
+
+// Vrai si la date est dans la période choisie (jour, semaine, mois, année)
+function dansPeriode(date, periode) {
+  if (periode === "tout") return true;
+  if (!date) return false;
+
+  const aujourdhui = new Date();
+  const texte = texteDate(aujourdhui);
+
+  if (periode === "jour")  return date === texte;
+  if (periode === "mois")  return date.slice(0, 7) === texte.slice(0, 7);
+  if (periode === "annee") return date.slice(0, 4) === texte.slice(0, 4);
+
+  // semaine : du lundi au dimanche
+  const depuisLundi = (aujourdhui.getDay() + 6) % 7;
+  const lundi = new Date(aujourdhui.getFullYear(), aujourdhui.getMonth(), aujourdhui.getDate() - depuisLundi);
+  const dimanche = new Date(lundi.getFullYear(), lundi.getMonth(), lundi.getDate() + 6);
+  return date >= texteDate(lundi) && date <= texteDate(dimanche);
+}
+
+
+/* =====================================================
    10. TOUT AFFICHER
    ===================================================== */
 function afficherTout() {
 
   // 1) On lit les données
-  const clients   = lire(CLES.clients);
-  const projets   = lire(CLES.projets);
-  const taches    = lire(CLES.taches);
+  let clients     = lire(CLES.clients);
+  let projets     = lire(CLES.projets);
+  let taches      = lire(CLES.taches);
+  let factures    = lire(CLES.factures);
   const paiements = lire(CLES.paiements);
 
-  // Le statut des factures est recalculé avec les règles du document
-  const factures = lire(CLES.factures).map(function (f) {
-    // le statut choisi dans la page Factures est conservé
-    return f;
-  });
+  // Les choix de l'utilisateur
+  const periode  = document.getElementById("filtre-periode").value;
+  const priorite = document.getElementById("filtre-priorite").value;
+
+  // La priorité d'une facture est celle de son projet
+  const idsProjets = projets
+    .filter(function (p) { return priorite === "toutes" || p.priorite === priorite; })
+    .map(function (p) { return String(p.id_projet); });
+
+  // Filtre par période
+  clients  = clients.filter(function (c) { return dansPeriode(c.date_creation, periode); });
+  projets  = projets.filter(function (p) { return dansPeriode(p.date_debut, periode); });
+  taches   = taches.filter(function (t) { return dansPeriode(t.date_debut, periode); });
+  factures = factures.filter(function (f) { return dansPeriode(f.date_emission, periode); });
+
+  // Filtre par priorité (les clients n'ont pas de priorité)
+  if (priorite !== "toutes") {
+    projets  = projets.filter(function (p) { return p.priorite === priorite; });
+    taches   = taches.filter(function (t) { return t.priorite === priorite; });
+    factures = factures.filter(function (f) { return idsProjets.includes(String(f.id_projet)); });
+  }
 
   // 2) Les cartes
   afficherCartes(clients, projets, taches, factures, paiements);
@@ -383,6 +445,10 @@ document.getElementById("btn-reset")?.addEventListener("click", function () {
     window.location.reload();
   }
 });
+
+// Quand on change un filtre, les cartes et les graphiques se mettent à jour
+document.getElementById("filtre-periode").addEventListener("change", afficherTout);
+document.getElementById("filtre-priorite").addEventListener("change", afficherTout);
 
 // Si les données changent dans un autre onglet, on met à jour le dashboard
 window.addEventListener("storage", afficherTout);

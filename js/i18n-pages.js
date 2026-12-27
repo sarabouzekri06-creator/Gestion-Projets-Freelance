@@ -2,6 +2,19 @@
 (function () {
   // français : [arabe, anglais]
   const MOTS = {
+    // tableau de bord
+    "Tableau de bord":["لوحة التحكم","Dashboard"],"Vue d'ensemble de votre activité freelance.":["نظرة عامة على نشاطك الحر.","Overview of your freelance activity."],
+    "Réinitialiser":["إعادة التعيين","Reset"],"Recharger les données de départ ?":["هل تريد إعادة تحميل البيانات الأصلية؟","Reload the starting data?"],
+    "+ client":["+ عميل","+ client"],"Période :":["الفترة :","Period:"],"Priorité :":["الأولوية :","Priority:"],
+    "Tout":["الكل","All"],"Aujourd'hui":["اليوم","Today"],"Cette semaine":["هذا الأسبوع","This week"],"Ce mois":["هذا الشهر","This month"],"Cette année":["هذه السنة","This year"],"Toutes":["الكل","All"],
+    "Projets par statut":["المشاريع حسب الحالة","Projects by status"],"Factures par statut":["الفواتير حسب الحالة","Invoices by status"],
+    "Tâches par statut":["المهام حسب الحالة","Tasks by status"],"Paiements reçus par mois (DH)":["المدفوعات المستلمة شهريا (درهم)","Payments received per month (DH)"],
+    "Projets en cours":["المشاريع الجارية","Ongoing projects"],"Tâches à terminer":["المهام المتبقية","Tasks to finish"],"Total facturé":["مجموع الفواتير","Total invoiced"],
+    "Total encaissé":["المبلغ المحصل","Total collected"],"Reste à payer":["المبلغ المتبقي","Outstanding"],"clients enregistrés":["عملاء مسجلون","registered clients"],
+    "factures payées":["فواتير مدفوعة","paid invoices"],"paiements confirmés":["مدفوعات مؤكدة","confirmed payments"],"montant encore dû par les clients":["المبلغ المستحق على العملاء","amount still owed by clients"],
+    "En attente":["في الانتظار","Pending"],"Terminé":["منتهي","Completed"],"Annulé":["ملغى","Cancelled"],"Partiellement payée":["مدفوعة جزئيا","Partially paid"],"Payée":["مدفوعة","Paid"],"En retard":["متأخرة","Overdue"],"au total":["في المجموع","in total"],
+    "janv.":["يناير","Jan"],"févr.":["فبراير","Feb"],"mars":["مارس","Mar"],"avr.":["أبريل","Apr"],"mai":["ماي","May"],"juin":["يونيو","Jun"],
+    "juil.":["يوليوز","Jul"],"août":["غشت","Aug"],"sept.":["شتنبر","Sep"],"oct.":["أكتوبر","Oct"],"nov.":["نونبر","Nov"],"déc.":["دجنبر","Dec"],
     "Modifier":["تعديل","Edit"],"Supprimer":["حذف","Delete"],"Enregistrer":["حفظ","Save"],"Annuler":["إلغاء","Cancel"],"Actions":["الإجراءات","Actions"],
     "Précédent":["السابق","Previous"],"Suivant":["التالي","Next"],"© 2026 Freebird – Tous droits réservés":["© 2026 Freebird – جميع الحقوق محفوظة","© 2026 Freebird – All rights reserved"],
     "Clients":["العملاء","Clients"],"Gérez la liste de vos clients.":["دبر قائمة عملائك.","Manage your client list."],
@@ -33,6 +46,9 @@
   };
   // textes qui contiennent des nombres
   const MODELES = [
+    [/^sur (\d+) projets au total$/, "من أصل $1 مشروع", "out of $1 projects"],
+    [/^(\d+) tâches terminées$/, "$1 مهام منتهية", "$1 tasks done"],
+    [/^(\d+) factures émises$/, "$1 فاتورة صادرة", "$1 invoices issued"],
     [/^(\d+) client\(s\) affiché\(s\) sur (\d+)$/, "عرض $1 من أصل $2 عميل", "$1 of $2 client(s) shown"],
     [/^(\d+) tâche\(s\) affichée\(s\) sur (\d+)$/, "عرض $1 من أصل $2 مهمة", "$1 of $2 task(s) shown"],
     [/^Impossible de supprimer ce client : il a (\d+) projet\(s\) et (\d+) facture\(s\)\. Supprimez-les d'abord\.$/,
