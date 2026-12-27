@@ -16,9 +16,6 @@ a {
   text-decoration: none;
 }
 
-/* ===== Barre du haut ===== */
-
-
 /* ===== Boutons ===== */
 .btn {
   display: inline-block;
@@ -239,15 +236,6 @@ tr:hover td {
   .barre-outils {
     flex-direction: column;
   }
-  .navbar {
-    padding: 12px 15px;
-    flex-wrap: wrap;
-    gap: 10px;
-  }
-  .navbar .btn {
-    margin-left: 0;
-    margin-right: 6px;
-  }
 }
 
 /* ===== Pagination ===== */
@@ -279,5 +267,5 @@ tr:hover td {
   cursor: not-allowed;
 }
 
-.btn-modifier  { background: #fef3c7; border-color: #fef3c7; color: #92400e; }
+.btn-modifier { background: #fef3c7; border-color: #fef3c7; color: #92400e; }
 .btn-supprimer { background: #fee2e2; border-color: #fee2e2; color: #b91c1c; }

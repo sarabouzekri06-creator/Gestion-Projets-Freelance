@@ -52,18 +52,8 @@ td:last-child button:nth-child(3) { border-color: #e11d48; color: #e11d48; }
   .projet-informations { grid-template-columns: 1fr; }
 }
 
-
-
-/* Voir : gris */
+/* Couleurs des boutons : Voir, Modifier, Supprimer, CSV / tâche */
 td:last-child button:nth-child(1) { background: #e5e7eb; border-color: #e5e7eb; color: #374151; }
-
-/* Modifier : beige / jaune */
 td:last-child button:nth-child(2) { background: #fef3c7; border-color: #fef3c7; color: #92400e; }
-
-/* Supprimer : rouge */
 td:last-child button:nth-child(3) { background: #fee2e2; border-color: #fee2e2; color: #b91c1c; }
-
-/* CSV (factures) ou + tâche (projets) : vert */
 td:last-child button:nth-child(4) { background: #dcfce7; border-color: #dcfce7; color: #166534; }
-
-td:last-child button:hover { filter: brightness(0.94); }

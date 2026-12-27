@@ -1,16 +1,16 @@
 /* =====================================================
    FREEBIRD - PAGE CLIENTS
    Les clients sont stockés dans le localStorage,
-   avec la clé "freebird_clients" (la même que le dashboard).
+   avec la clé "clients" (la même que le dashboard).
    ===================================================== */
 
 
 /* =====================================================
    1. LOCALSTORAGE : lire et écrire
    ===================================================== */
-const CLE_CLIENTS  = "freebird_clients";
-const CLE_PROJETS  = "freebird_projets";
-const CLE_FACTURES = "freebird_factures";
+const CLE_CLIENTS  = "clients";
+const CLE_PROJETS  = "projets";
+const CLE_FACTURES = "factures";
 
 function lire(cle) {
   try {

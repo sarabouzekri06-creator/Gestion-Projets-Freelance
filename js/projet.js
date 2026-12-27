@@ -284,8 +284,18 @@ tdStatut.appendChild(selectStatut);
 
         });
 
-      
-        tdActions.append(btnVoir, btnModifier, btnSupprimer);
+        const btnAjouterTache = document.createElement("button");
+
+        dire(btnAjouterTache, "tache");
+
+        btnAjouterTache.addEventListener("click", function() {
+
+            window.location.href =
+                "../../ajouterTache.html?projet=" + projet.id_projet;
+
+        });
+
+        tdActions.append(btnVoir, btnModifier, btnSupprimer,btnAjouterTache);
 
         // Ajouter les cellules dans la ligne
 

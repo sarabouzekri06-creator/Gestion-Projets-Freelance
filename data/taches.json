@@ -1,0 +1,122 @@
+[
+    {
+        "id_tache": 1,
+        "titre": "Créer les maquettes",
+        "description": "",
+        "id_projet": 1,
+        "date_debut": "2026-12-02",
+        "date_echeance": "2026-12-10",
+        "statut": "Terminée",
+        "priorite": "Haute"
+    },
+    {
+        "id_tache": 2,
+        "titre": "Développer le panier",
+        "description": "",
+        "id_projet": 1,
+        "date_debut": "2026-12-11",
+        "date_echeance": "2026-12-30",
+        "statut": "En cours",
+        "priorite": "Haute"
+    },
+    {
+        "id_tache": 3,
+        "titre": "Ajouter le paiement",
+        "description": "",
+        "id_projet": 1,
+        "date_debut": "2027-01-02",
+        "date_echeance": "2027-01-12",
+        "statut": "À faire",
+        "priorite": "Moyenne"
+    },
+    {
+        "id_tache": 4,
+        "titre": "Analyser les besoins",
+        "description": "",
+        "id_projet": 2,
+        "date_debut": "2026-12-06",
+        "date_echeance": "2026-12-20",
+        "statut": "En cours",
+        "priorite": "Moyenne"
+    },
+    {
+        "id_tache": 5,
+        "titre": "Concevoir la base de données",
+        "description": "",
+        "id_projet": 2,
+        "date_debut": "2026-12-21",
+        "date_echeance": "2027-01-05",
+        "statut": "À faire",
+        "priorite": "Haute"
+    },
+    {
+        "id_tache": 6,
+        "titre": "Intégrer les pages",
+        "description": "",
+        "id_projet": 3,
+        "date_debut": "2026-11-05",
+        "date_echeance": "2026-11-30",
+        "statut": "Terminée",
+        "priorite": "Basse"
+    },
+    {
+        "id_tache": 7,
+        "titre": "Mettre le site en ligne",
+        "description": "",
+        "id_projet": 3,
+        "date_debut": "2026-12-01",
+        "date_echeance": "2026-12-14",
+        "statut": "Terminée",
+        "priorite": "Moyenne"
+    },
+    {
+        "id_tache": 8,
+        "titre": "Créer les écrans mobiles",
+        "description": "",
+        "id_projet": 4,
+        "date_debut": "2026-12-12",
+        "date_echeance": "2027-01-08",
+        "statut": "En cours",
+        "priorite": "Haute"
+    },
+    {
+        "id_tache": 9,
+        "titre": "Développer l'API",
+        "description": "",
+        "id_projet": 4,
+        "date_debut": "2027-01-09",
+        "date_echeance": "2027-02-15",
+        "statut": "À faire",
+        "priorite": "Haute"
+    },
+    {
+        "id_tache": 10,
+        "titre": "Faire les tests",
+        "description": "",
+        "id_projet": 4,
+        "date_debut": "2027-02-16",
+        "date_echeance": "2027-03-05",
+        "statut": "À faire",
+        "priorite": "Moyenne"
+    },
+    {
+        "id_tache": 11,
+        "titre": "Préparer le formulaire de réservation",
+        "description": "",
+        "id_projet": 6,
+        "date_debut": "2027-01-11",
+        "date_echeance": "2027-01-25",
+        "statut": "À faire",
+        "priorite": "Moyenne"
+    },
+    {
+        "id_tache": 12,
+        "titre": "Rédiger le contenu",
+        "description": "",
+        "id_projet": 12,
+        "date_debut": "2026-12-16",
+        "date_echeance": "2026-12-24",
+        "statut": "En cours",
+        "priorite": "Basse"
+    }
+]

@@ -6,19 +6,17 @@
 <title>Freebird - Nouvelle tâche</title>
 <link rel="stylesheet" href="taches.css">
 <link rel="stylesheet" href="css/navbar.css">
-
 </head>
 
 <body>
 
-  <!-- ===== BARRE DU HAUT ===== -->
-   <div id="navbar"></div>
+  <div id="navbar"></div>
 
   <div class="contenu">
 
     <div class="alerte" id="alerte-projets" hidden>
       ⚠️ Vous n'avez encore aucun projet. Créez d'abord un projet dans la
-      <a href="projets.html">page Projets</a> pour pouvoir y ajouter des tâches.
+      <a href="pages/projet/listProjet.html">page Projets</a> pour pouvoir y ajouter des tâches.
     </div>
 
     <!-- ===== FORMULAIRE ===== -->
@@ -53,18 +51,18 @@
           <div class="champ">
             <label for="statut">Statut</label>
             <select id="statut">
-              <option>À faire</option>
-              <option>En cours</option>
-              <option>Terminée</option>
+              <option value="À faire">À faire</option>
+              <option value="En cours">En cours</option>
+              <option value="Terminée">Terminée</option>
             </select>
           </div>
 
           <div class="champ">
             <label for="priorite">Priorité</label>
             <select id="priorite">
-              <option>Basse</option>
-              <option selected>Moyenne</option>
-              <option>Haute</option>
+              <option value="Basse">Basse</option>
+              <option value="Moyenne" selected>Moyenne</option>
+              <option value="Haute">Haute</option>
             </select>
           </div>
 
@@ -86,8 +84,9 @@
 
   <div class="footer">© 2026 Freebird – Tous droits réservés</div>
 
-       <script src="js/i18n.js"></script>
-<script src="js/navbar.js"></script>
+  <script src="js/i18n.js"></script>
+  <script src="js/i18n-pages.js"></script>
+  <script src="js/navbar.js"></script>
   <script src="ajouterTache.js"></script>
 </body>
 </html>

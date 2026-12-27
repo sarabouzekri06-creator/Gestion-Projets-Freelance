@@ -12,11 +12,11 @@
    les MÊMES clés pour que le dashboard se mette à jour.
    ===================================================== */
 const CLES = {
-  clients:   "freebird_clients",
-  projets:   "freebird_projets",
-  taches:    "freebird_taches",
-  factures:  "freebird_factures",
-  paiements: "freebird_paiements"
+  clients:   "clients",
+  projets:   "projets",
+  taches:    "taches",
+  factures:  "factures",
+  paiements: "paiements"
 };
 
 // Lire un tableau depuis le localStorage
@@ -32,76 +32,6 @@ function lire(cle) {
 // Écrire un tableau dans le localStorage
 function ecrire(cle, tableau) {
   localStorage.setItem(cle, JSON.stringify(tableau));
-}
-
-
-/* =====================================================
-   2. DONNÉES DE DÉMONSTRATION
-   Créées une seule fois, si le localStorage est vide.
-   ===================================================== */
-
-// Donne une date au format YYYY-MM-DD (décalée de "n" jours par rapport à aujourd'hui)
-function jour(n) {
-  const d = new Date();
-  d.setDate(d.getDate() + n);
-  return d.toISOString().slice(0, 10);
-}
-
-function creerDonneesDemo() {
-
-  ecrire(CLES.clients, [
-    { id_client: 1, nom: "Sara Alaoui",   email: "sara@mail.com",  telephone: "0600000001", entreprise: "Atlas Design", adresse: "Casablanca", date_creation: jour(-200) },
-    { id_client: 2, nom: "Youssef Idrissi", email: "youssef@mail.com", telephone: "0600000002", entreprise: "", adresse: "Rabat", date_creation: jour(-150) },
-    { id_client: 3, nom: "Nadia Benali",  email: "nadia@mail.com", telephone: "0600000003", entreprise: "Sahara Tech", adresse: "Marrakech", date_creation: jour(-90) },
-    { id_client: 4, nom: "Omar Tazi",     email: "omar@mail.com",  telephone: "0600000004", entreprise: "Tazi Market", adresse: "Tanger", date_creation: jour(-30) }
-  ]);
-
-  ecrire(CLES.projets, [
-    { id_projet: 1, titre: "Site e-commerce",   description: "Refonte du site",     id_client: 1, budget: 12000, date_debut: jour(-170), date_fin: jour(-100), statut: "Terminé",    priorite: "Haute" },
-    { id_projet: 2, titre: "Application mobile", description: "App de livraison",   id_client: 3, budget: 20000, date_debut: jour(-80),  date_fin: jour(30),   statut: "En cours",   priorite: "Haute" },
-    { id_projet: 3, titre: "Logo et charte",     description: "Identité visuelle",  id_client: 2, budget: 4000,  date_debut: jour(-40),  date_fin: jour(10),   statut: "En cours",   priorite: "Moyenne" },
-    { id_projet: 4, titre: "Site vitrine",       description: "Site de présentation", id_client: 4, budget: 6000, date_debut: jour(5),   date_fin: jour(60),   statut: "En attente", priorite: "Basse" },
-    { id_projet: 5, titre: "Campagne réseaux",   description: "Contenu social media", id_client: 2, budget: 3000, date_debut: jour(-120), date_fin: jour(-90), statut: "Annulé",     priorite: "Basse" }
-  ]);
-
-  ecrire(CLES.taches, [
-    { id_tache: 1,  titre: "Maquettes",         description: "", id_projet: 2, date_debut: jour(-80), date_echeance: jour(-60), statut: "Terminée", priorite: "Haute" },
-    { id_tache: 2,  titre: "Écrans principaux", description: "", id_projet: 2, date_debut: jour(-55), date_echeance: jour(-20), statut: "Terminée", priorite: "Haute" },
-    { id_tache: 3,  titre: "API de commandes",  description: "", id_projet: 2, date_debut: jour(-20), date_echeance: jour(15),  statut: "En cours", priorite: "Haute" },
-    { id_tache: 4,  titre: "Tests et livraison", description: "", id_projet: 2, date_debut: jour(10), date_echeance: jour(30),  statut: "À faire",  priorite: "Moyenne" },
-    { id_tache: 5,  titre: "Proposition de logos", description: "", id_projet: 3, date_debut: jour(-40), date_echeance: jour(-25), statut: "Terminée", priorite: "Haute" },
-    { id_tache: 6,  titre: "Charte graphique",  description: "", id_projet: 3, date_debut: jour(-20), date_echeance: jour(8),   statut: "En cours", priorite: "Moyenne" },
-    { id_tache: 7,  titre: "Cahier des charges", description: "", id_projet: 4, date_debut: jour(5),  date_echeance: jour(15),  statut: "À faire",  priorite: "Basse" },
-    { id_tache: 8,  titre: "Choix de l'hébergeur", description: "", id_projet: 4, date_debut: jour(10), date_echeance: jour(20), statut: "À faire",  priorite: "Basse" },
-    { id_tache: 9,  titre: "Page produits",     description: "", id_projet: 1, date_debut: jour(-160), date_echeance: jour(-130), statut: "Terminée", priorite: "Haute" },
-    { id_tache: 10, titre: "Paiement en ligne", description: "", id_projet: 1, date_debut: jour(-130), date_echeance: jour(-105), statut: "Terminée", priorite: "Haute" }
-  ]);
-
-  ecrire(CLES.factures, [
-    { id_facture: 1, numero_facture: "FB-001", id_client: 1, id_projet: 1, date_emission: jour(-150), date_echeance: jour(-120), montant_total: 6000,  statut: "Payée" },
-    { id_facture: 2, numero_facture: "FB-002", id_client: 1, id_projet: 1, date_emission: jour(-100), date_echeance: jour(-70),  montant_total: 6000,  statut: "Payée" },
-    { id_facture: 3, numero_facture: "FB-003", id_client: 3, id_projet: 2, date_emission: jour(-60),  date_echeance: jour(-30),  montant_total: 8000,  statut: "Payée" },
-    { id_facture: 4, numero_facture: "FB-004", id_client: 3, id_projet: 2, date_emission: jour(-20),  date_echeance: jour(10),   montant_total: 6000,  statut: "Partiellement payée" },
-    { id_facture: 5, numero_facture: "FB-005", id_client: 2, id_projet: 3, date_emission: jour(-35),  date_echeance: jour(-5),   montant_total: 2000,  statut: "En retard" },
-    { id_facture: 6, numero_facture: "FB-006", id_client: 2, id_projet: 3, date_emission: jour(-2),   date_echeance: jour(28),   montant_total: 2000,  statut: "En attente" }
-  ]);
-
-  ecrire(CLES.paiements, [
-    { id_paiement: 1, id_facture: 1, montant_paye: 6000, date_paiement: jour(-125), methode_paiement: "Virement",      statut: "Confirmé" },
-    { id_paiement: 2, id_facture: 2, montant_paye: 6000, date_paiement: jour(-75),  methode_paiement: "Virement",      statut: "Confirmé" },
-    { id_paiement: 3, id_facture: 3, montant_paye: 4000, date_paiement: jour(-50),  methode_paiement: "Carte bancaire", statut: "Confirmé" },
-    { id_paiement: 4, id_facture: 3, montant_paye: 4000, date_paiement: jour(-33),  methode_paiement: "Virement",      statut: "Confirmé" },
-    { id_paiement: 5, id_facture: 4, montant_paye: 3000, date_paiement: jour(-8),   methode_paiement: "Espèces",       statut: "Confirmé" },
-    { id_paiement: 6, id_facture: 5, montant_paye: 500,  date_paiement: jour(-12),  methode_paiement: "Espèces",       statut: "En attente" },
-    { id_paiement: 7, id_facture: 6, montant_paye: 1000, date_paiement: jour(-1),   methode_paiement: "Virement",      statut: "Refusé" }
-  ]);
-}
-
-// On crée les données de démo seulement la toute première fois
-function verifierDonnees() {
-  if (localStorage.getItem(CLES.clients) === null) {
-    creerDonneesDemo();
-  }
 }
 
 
@@ -171,9 +101,9 @@ function afficherCartes(clients, projets, taches, factures, paiements) {
   const tachesRestantes = taches.length - tachesTerminees;
 
   const totalFacture = somme(factures.map(function (f) { return f.montant_total; }));
-  const totalEncaisse = somme(paiements
-    .filter(function (p) { return p.statut === "Confirmé"; })
-    .map(function (p) { return p.montant_paye; }));
+  const totalEncaisse = somme(factures
+  .filter(function (f) { return f.statut === "Payée"; })
+  .map(function (f) { return f.montant_total; }));
   const resteAPayer = totalFacture - totalEncaisse;
 
   // Les 6 cartes : titre, valeur, détail, couleur de la bande
@@ -405,7 +335,7 @@ function afficherTout() {
 
   // Le statut des factures est recalculé avec les règles du document
   const factures = lire(CLES.factures).map(function (f) {
-    f.statut = statutFacture(f, paiements);
+    // le statut choisi dans la page Factures est conservé
     return f;
   });
 
@@ -431,7 +361,11 @@ function afficherTout() {
     blocCirculaire(statutsTache, compter(taches, statutsTache), couleursTache, false);
 
   // 6) Courbe : paiements reçus par mois
-  const mois = paiementsParMois(paiements);
+  const mois = paiementsParMois(factures
+  .filter(function (f) { return f.statut === "Payée"; })
+  .map(function (f) {
+    return { statut: "Confirmé", date_paiement: f.date_emission, montant_paye: f.montant_total };
+  }));
   document.getElementById("graph-ligne").innerHTML = graphiqueCourbe(mois.noms, mois.valeurs);
 }
 
@@ -440,14 +374,13 @@ function afficherTout() {
    11. DÉMARRAGE
    ===================================================== */
 
-// Bouton "Réinitialiser" : efface tout et remet les données de démo
-document.getElementById("btn-reset").addEventListener("click", function () {
-  if (confirm("Remplacer toutes les données par les données de démonstration ?")) {
+// Bouton "Réinitialiser" : recharge les données des fichiers JSON
+document.getElementById("btn-reset")?.addEventListener("click", function () {
+  if (confirm("Recharger les données de départ ?")) {
     for (const cle in CLES) {
       localStorage.removeItem(CLES[cle]);
     }
-    creerDonneesDemo();
-    afficherTout();
+    window.location.reload();
   }
 });
 
@@ -455,5 +388,4 @@ document.getElementById("btn-reset").addEventListener("click", function () {
 window.addEventListener("storage", afficherTout);
 
 // Au chargement de la page
-verifierDonnees();
 afficherTout();

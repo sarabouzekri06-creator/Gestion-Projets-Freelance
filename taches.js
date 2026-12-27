@@ -1,9 +1,9 @@
 /* =====================================================
    FREEBIRD - PAGE TÂCHES
    Les tâches sont stockées dans le localStorage avec la clé
-   "freebird_taches" (la même que le dashboard).
+   "taches" (la même que le dashboard).
    Chaque tâche est liée à un projet grâce au champ id_projet.
-   Les projets viennent de la clé "freebird_projets"
+   Les projets viennent de la clé "projets"
    (page créée par votre binôme).
    ===================================================== */
 
@@ -11,8 +11,8 @@
 /* =====================================================
    1. LOCALSTORAGE : lire et écrire
    ===================================================== */
-const CLE_TACHES = "freebird_taches";
-const CLE_PROJETS = "freebird_projets";
+const CLE_TACHES = "taches";
+const CLE_PROJETS = "projets";
 
 function lire(cle) {
   try {

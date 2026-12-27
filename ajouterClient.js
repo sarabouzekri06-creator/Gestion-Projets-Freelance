@@ -1,6 +1,6 @@
 /* Freebird - ajouterClient.js */
 
-const CLE_CLIENTS  = "freebird_clients";
+const CLE_CLIENTS  = "clients";
 
 function lire(cle) {
   try {

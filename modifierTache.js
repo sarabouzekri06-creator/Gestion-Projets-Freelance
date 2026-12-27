@@ -1,7 +1,7 @@
 /* Freebird - modifierTache.js */
 
-const CLE_TACHES = "freebird_taches";
-const CLE_PROJETS = "freebird_projets";
+const CLE_TACHES = "taches";
+const CLE_PROJETS = "projets";
 
 function lire(cle) {
   try {
