@@ -31,10 +31,6 @@ function ecrire(cle, tableau) {
 /* =====================================================
    2. ÉLÉMENTS DE LA PAGE
    ===================================================== */
-const zoneFormulaire  = document.getElementById("zone-formulaire");
-const formulaire      = document.getElementById("formulaire");
-const titreFormulaire = document.getElementById("titre-formulaire");
-const messageErreur   = document.getElementById("message-erreur");
 const listeTaches     = document.getElementById("liste-taches");
 const messageVide     = document.getElementById("message-vide");
 const compteur        = document.getElementById("compteur");
@@ -47,21 +43,14 @@ const filtreProjet   = document.getElementById("filtre-projet");
 const filtreStatut   = document.getElementById("filtre-statut");
 const filtrePriorite = document.getElementById("filtre-priorite");
 
-// Champs du formulaire
-const champTitre       = document.getElementById("titre");
-const champProjet      = document.getElementById("projet");
-const champDateDebut   = document.getElementById("date_debut");
-const champDateEcheance = document.getElementById("date_echeance");
-const champStatut      = document.getElementById("statut");
-const champPriorite    = document.getElementById("priorite");
-const champDescription = document.getElementById("description");
-
-// Si on modifie une tâche, on garde son id ici. Sinon : null (= nouvelle tâche)
-let idEnModification = null;
-
 // Si la page est ouverte avec  taches.html?projet=3  on filtre sur le projet 3
 // (la page Projets de votre binôme peut faire un lien comme ça)
 let projetDansUrl = new URLSearchParams(window.location.search).get("projet");
+
+// Pagination
+const PAR_PAGE = 10;
+let pageActuelle = 1;
+const pagination = document.getElementById("pagination");
 
 
 /* =====================================================
@@ -87,15 +76,6 @@ function formaterDate(date) {
   return morceaux[2] + "/" + morceaux[1] + "/" + morceaux[0];
 }
 
-// Prochain identifiant = le plus grand id existant + 1
-function prochainId(taches) {
-  let max = 0;
-  for (const t of taches) {
-    if (t.id_tache > max) max = t.id_tache;
-  }
-  return max + 1;
-}
-
 // Trouve le titre d'un projet à partir de son id
 function titreProjet(idProjet, projets) {
   const projet = projets.find(function (p) { return p.id_projet === idProjet; });
@@ -112,22 +92,17 @@ function remplirListesProjets() {
 
   // On garde les choix actuels pour ne pas les perdre
   const choixFiltre = filtreProjet.value || (projetDansUrl || "");
-  const choixForm = champProjet.value;
 
   let optionsFiltre = '<option value="">Tous les projets</option>';
-  let optionsForm = '<option value="">-- Choisir un projet --</option>';
 
   for (const p of projets) {
     const option = '<option value="' + p.id_projet + '">' + echapper(p.titre) + "</option>";
     optionsFiltre += option;
-    optionsForm += option;
   }
 
   filtreProjet.innerHTML = optionsFiltre;
-  champProjet.innerHTML = optionsForm;
 
   filtreProjet.value = choixFiltre;
-  champProjet.value = choixForm;
   projetDansUrl = null;   // l'adresse n'est utilisée qu'une seule fois
 
   // S'il n'y a aucun projet : message d'alerte + bouton bloqué
@@ -165,9 +140,15 @@ function afficherTaches() {
     return (a.date_echeance || "").localeCompare(b.date_echeance || "");
   });
 
+  // Pagination : on garde seulement les éléments de la page actuelle
+  const nombrePages = Math.ceil(resultat.length / PAR_PAGE);
+  if (pageActuelle > nombrePages) pageActuelle = nombrePages || 1;
+  const debut = (pageActuelle - 1) * PAR_PAGE;
+  const elementsPage = resultat.slice(debut, debut + PAR_PAGE);
+
   // On fabrique une ligne de tableau pour chaque tâche
   let html = "";
-  for (const t of resultat) {
+  for (const t of elementsPage) {
     const nomProjet = titreProjet(t.id_projet, projets);
     const enRetard = t.statut !== "Terminée" && t.date_echeance && t.date_echeance < today;
 
@@ -199,6 +180,8 @@ function afficherTaches() {
 
   compteur.textContent = resultat.length + " tâche(s) affichée(s) sur " + taches.length;
   messageVide.hidden = resultat.length > 0;
+
+  afficherPagination(nombrePages);
 }
 
 // Fabrique la petite liste déroulante du statut d'une tâche
@@ -210,113 +193,6 @@ function listeStatut(tache) {
   }
   return html + "</select>";
 }
-
-
-/* =====================================================
-   6. FORMULAIRE : ouvrir, fermer, remplir
-   ===================================================== */
-function ouvrirFormulaire(tache) {
-  messageErreur.textContent = "";
-  remplirListesProjets();
-
-  if (tache) {
-    // Modification : on remplit les champs avec les infos de la tâche
-    idEnModification = tache.id_tache;
-    titreFormulaire.textContent = "Modifier la tâche";
-    champTitre.value        = tache.titre;
-    champProjet.value       = tache.id_projet;
-    champDateDebut.value    = tache.date_debut;
-    champDateEcheance.value = tache.date_echeance;
-    champStatut.value       = tache.statut;
-    champPriorite.value     = tache.priorite;
-    champDescription.value  = tache.description || "";
-  } else {
-    // Nouvelle tâche : champs vides
-    idEnModification = null;
-    titreFormulaire.textContent = "Nouvelle tâche";
-    formulaire.reset();
-    champDateDebut.value = aujourdhui();
-    // Si on filtre déjà sur un projet, on le choisit d'office
-    champProjet.value = filtreProjet.value;
-  }
-
-  zoneFormulaire.hidden = false;
-  champTitre.focus();
-  zoneFormulaire.scrollIntoView({ behavior: "smooth", block: "center" });
-}
-
-function fermerFormulaire() {
-  zoneFormulaire.hidden = true;
-  formulaire.reset();
-  idEnModification = null;
-  messageErreur.textContent = "";
-}
-
-
-/* =====================================================
-   7. ENREGISTRER (ajout ou modification)
-   ===================================================== */
-formulaire.addEventListener("submit", function (evenement) {
-  evenement.preventDefault();   // empêche le rechargement de la page
-
-  // On récupère ce que l'utilisateur a écrit
-  const titre        = champTitre.value.trim();
-  const idProjet     = Number(champProjet.value);
-  const dateDebut    = champDateDebut.value;
-  const dateEcheance = champDateEcheance.value;
-
-  // --- Vérifications ---
-  if (titre === "") {
-    messageErreur.textContent = "Le titre est obligatoire.";
-    return;
-  }
-  if (champProjet.value === "") {
-    messageErreur.textContent = "Choisissez un projet.";
-    return;
-  }
-  if (dateDebut === "" || dateEcheance === "") {
-    messageErreur.textContent = "Les dates de début et d'échéance sont obligatoires.";
-    return;
-  }
-  if (dateEcheance < dateDebut) {
-    messageErreur.textContent = "L'échéance ne peut pas être avant la date de début.";
-    return;
-  }
-
-  const taches = lire(CLE_TACHES);
-
-  // --- Enregistrement ---
-  if (idEnModification === null) {
-    // NOUVELLE tâche
-    taches.push({
-      id_tache: prochainId(taches),
-      titre: titre,
-      description: champDescription.value.trim(),
-      id_projet: idProjet,
-      date_debut: dateDebut,
-      date_echeance: dateEcheance,
-      statut: champStatut.value,
-      priorite: champPriorite.value
-    });
-  } else {
-    // MODIFICATION : on cherche la tâche et on change ses champs
-    for (const t of taches) {
-      if (t.id_tache === idEnModification) {
-        t.titre = titre;
-        t.description = champDescription.value.trim();
-        t.id_projet = idProjet;
-        t.date_debut = dateDebut;
-        t.date_echeance = dateEcheance;
-        t.statut = champStatut.value;
-        t.priorite = champPriorite.value;
-      }
-    }
-  }
-
-  ecrire(CLE_TACHES, taches);
-  fermerFormulaire();
-  afficherTaches();
-});
 
 
 /* =====================================================
@@ -343,23 +219,44 @@ function supprimerTache(id) {
 }
 
 
+// Boutons : Précédent, 1, 2, 3..., Suivant
+function afficherPagination(nombrePages) {
+  pagination.innerHTML = "";
+  if (nombrePages === 0) return;
+
+  function creerBouton(texte, page, desactive) {
+    const bouton = document.createElement("button");
+    bouton.type = "button";
+    bouton.textContent = texte;
+    bouton.disabled = desactive;
+    if (texte === page && page === pageActuelle) bouton.classList.add("active");
+    bouton.addEventListener("click", function () {
+      pageActuelle = page;
+      afficherTaches();
+    });
+    pagination.appendChild(bouton);
+  }
+
+  creerBouton("Précédent", pageActuelle - 1, pageActuelle === 1);
+  for (let i = 1; i <= nombrePages; i++) creerBouton(i, i, false);
+  creerBouton("Suivant", pageActuelle + 1, pageActuelle === nombrePages);
+}
+
+
 /* =====================================================
    9. ÉVÉNEMENTS (clics, recherche...)
    ===================================================== */
 
-// Bouton "+ Nouvelle tâche"
+// Bouton "+ Nouvelle tâche" (garde le projet filtré)
 boutonNouveau.addEventListener("click", function () {
-  ouvrirFormulaire(null);
+  window.location.href = "ajouterTache.html?projet=" + filtreProjet.value;
 });
 
-// Bouton "Annuler"
-document.getElementById("btn-annuler").addEventListener("click", fermerFormulaire);
-
 // Recherche et filtres : on réaffiche à chaque changement
-champRecherche.addEventListener("input", afficherTaches);
-filtreProjet.addEventListener("change", afficherTaches);
-filtreStatut.addEventListener("change", afficherTaches);
-filtrePriorite.addEventListener("change", afficherTaches);
+champRecherche.addEventListener("input", revenirPage1);
+filtreProjet.addEventListener("change", revenirPage1);
+filtreStatut.addEventListener("change", revenirPage1);
+filtrePriorite.addEventListener("change", revenirPage1);
 
 // Clics sur "Modifier" et "Supprimer" dans le tableau
 listeTaches.addEventListener("click", function (evenement) {
@@ -369,8 +266,7 @@ listeTaches.addEventListener("click", function (evenement) {
   const id = Number(bouton.dataset.id);
 
   if (bouton.dataset.action === "modifier") {
-    const tache = lire(CLE_TACHES).find(function (t) { return t.id_tache === id; });
-    if (tache) ouvrirFormulaire(tache);
+    window.location.href = "modifierTache.html?id=" + id;
   }
 
   if (bouton.dataset.action === "supprimer") {
@@ -391,6 +287,13 @@ window.addEventListener("storage", function () {
   remplirListesProjets();
   afficherTaches();
 });
+
+
+// Un nouveau filtre ou une nouvelle recherche : retour à la page 1
+function revenirPage1() {
+  pageActuelle = 1;
+  afficherTaches();
+}
 
 
 /* =====================================================

@@ -1,88 +1,80 @@
-
 <!DOCTYPE html>
 <html lang="fr">
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title data-i18n="modifier_projet">Modifier un projet</title>
-    <link rel="stylesheet" href="../../css/editProjet.css">
-    <link rel="stylesheet" href="../../css/alert.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title data-i18n="modifier_projet">Modifier un projet</title>
+<link rel="stylesheet" href="../../css/projet.css">
+<link rel="stylesheet" href="../../css/formulaire.css">
+<link rel="stylesheet" href="../../css/alert.css">
+<link rel="stylesheet" href="../../css/navbar.css">
 </head>
 <body>
 
-    <div id="navbar"></div>
+  <div id="navbar"></div>
 
-    <main class="container">
+  <main class="contenu">
+    <div class="carte-formulaire">
+      <h1 data-i18n="modifier_projet" style="margin-bottom: 20px;">Modifier un projet</h1>
 
-        <h1 data-i18n="modifier_projet_h">Modifier un projet ✦</h1>
+      <form id="modifierProjetForm">
+        <div class="grille-formulaire">
+          <div class="champ">
+            <label for="titre" data-i18n="titre_projet">Titre du projet</label>
+            <input type="text" id="titre" placeholder="Nom du projet" data-i18n-placeholder="nom_projet" required>
+          </div>
+          <div class="champ">
+            <label for="id_client" data-i18n="client">Client</label>
+            <select id="id_client" required>
+              <option value="" data-i18n="choisir_client">Choisir un client</option>
+            </select>
+          </div>
+          <div class="champ large">
+            <label for="description" data-i18n="description">Description</label>
+            <textarea id="description" rows="3" placeholder="Description du projet..." data-i18n-placeholder="desc_projet" required></textarea>
+          </div>
+          <div class="champ">
+            <label for="budget" data-i18n="budget_dh">Budget (DH)</label>
+            <input type="number" id="budget" min="0" placeholder="5000" required>
+          </div>
+          <div class="champ">
+            <label for="statut" data-i18n="statut">Statut</label>
+            <select id="statut" required>
+              <option value="En attente" data-i18n="en_attente">En attente</option>
+              <option value="En cours" data-i18n="en_cours">En cours</option>
+              <option value="Terminé" data-i18n="termine">Terminé</option>
+              <option value="Annulé" data-i18n="annule">Annulé</option>
+            </select>
+          </div>
+          <div class="champ">
+            <label for="date_debut" data-i18n="date_debut">Date de début</label>
+            <input type="date" id="date_debut" required>
+          </div>
+          <div class="champ">
+            <label for="date_fin" data-i18n="date_fin">Date de fin</label>
+            <input type="date" id="date_fin" required>
+          </div>
+          <div class="champ large">
+            <label for="priorite" data-i18n="priorite">Priorité</label>
+            <select id="priorite" required>
+              <option value="Basse" data-i18n="basse">Basse</option>
+              <option value="Moyenne" data-i18n="moyenne">Moyenne</option>
+              <option value="Haute" data-i18n="haute">Haute</option>
+            </select>
+          </div>
+        </div>
 
-        <form id="modifierProjetForm">
+        <button type="submit" class="btn btn-vert" data-i18n="enregistrer_modifs">Enregistrer les modifications</button>
+        <a href="listProjet.html" class="btn btn-contour" data-i18n="annuler">Annuler</a>
+      </form>
+    </div>
+  </main>
 
-            <div class="form-group">
-                <label for="titre" data-i18n="titre_projet">Titre du projet</label>
-                <input type="text" id="titre" placeholder="Nom du projet" data-i18n-placeholder="nom_projet" required>
-            </div>
+  <div class="footer">© 2026 Freebird</div>
 
-            <div class="form-group">
-                <label for="id_client" data-i18n="client">Client</label>
-                <select id="id_client" required>
-                    <option value="" data-i18n="choisir_client">Choisir un client</option>
-                </select>
-            </div>
-
-            <div class="form-group full-width">
-                <label for="description" data-i18n="description">Description</label>
-                <textarea id="description" placeholder="Description du projet..." data-i18n-placeholder="desc_projet" required></textarea>
-            </div>
-
-            <div class="form-group">
-                <label for="budget" data-i18n="budget_dh">Budget (DH)</label>
-                <input type="number" id="budget" min="0" placeholder="5000" required>
-            </div>
-
-            <div class="form-group">
-                <label for="statut" data-i18n="statut">Statut</label>
-                <select id="statut" required>
-                    <option value="En attente" data-i18n="en_attente">En attente</option>
-                    <option value="En cours" data-i18n="en_cours">En cours</option>
-                    <option value="Terminé" data-i18n="termine">Terminé</option>
-                    <option value="Annulé" data-i18n="annule">Annulé</option>
-                </select>
-            </div>
-
-            <div class="form-group">
-                <label for="date_debut" data-i18n="date_debut">Date de début</label>
-                <input type="date" id="date_debut" required>
-            </div>
-
-            <div class="form-group">
-                <label for="date_fin" data-i18n="date_fin">Date de fin</label>
-                <input type="date" id="date_fin" required>
-            </div>
-
-            <div class="form-group full-width">
-                <label for="priorite" data-i18n="priorite">Priorité</label>
-                <select id="priorite" required>
-                    <option value="Basse" data-i18n="basse">Basse</option>
-                    <option value="Moyenne" data-i18n="moyenne">Moyenne</option>
-                    <option value="Haute" data-i18n="haute">Haute</option>
-                </select>
-            </div>
-
-            <div class="form-actions full-width">
-                <button type="submit" data-i18n="enregistrer_modifs">Enregistrer les modifications</button>
-                <a href="listProjet.html" data-i18n="annuler">Annuler</a>
-            </div>
-
-        </form>
-
-    </main>
-
-    <script src="../../js/i18n.js"></script>
-    <script src="../../js/navbar.js"></script>
-    <script src="../../js/alert.js"></script>
-    <script src="../../js/editProjet.js"></script>
-
+  <script src="../../js/i18n.js"></script>
+  <script src="../../js/alert.js"></script>
+  <script src="../../js/editProjet.js"></script>
+  <script src="../../js/navbar.js"></script>
 </body>
-
 </html>

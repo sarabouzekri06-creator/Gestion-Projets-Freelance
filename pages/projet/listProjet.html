@@ -1,195 +1,94 @@
-
 <!DOCTYPE html>
 <html lang="fr">
-
 <head>
-    <meta charset="UTF-8">
-    <meta name="viewport" content="width=device-width, initial-scale=1.0">
-    <title data-i18n="liste_projets">Liste des projets</title>
-
-    <link rel="stylesheet" href="../../css/projet.css">
-    <link rel="stylesheet" href="../../css/alert.css">
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title data-i18n="liste_projets">Liste des projets</title>
+<link rel="stylesheet" href="../../css/projet.css">
+<link rel="stylesheet" href="../../css/alert.css">
+<link rel="stylesheet" href="../../css/navbar.css">
 </head>
-
 <body>
 
-    <div id="navbar"></div>
+  <div id="navbar"></div>
 
-    <main class="container">
+  <main class="contenu">
+    <h1 data-i18n="projets">Projets</h1>
+    <p class="sous-titre" data-i18n="sous_projets">Gérez la liste de vos projets.</p>
 
-        <h1 data-i18n="liste_projets">Liste des projets</h1>
-
-        <button>
-            <a href="projet-form.html" data-i18n="ajouter_projet">
-                Ajouter un projet
-            </a>
-        </button>
-
-        <!-- Recherche -->
-        <input
-            type="text"
-            id="rechercheProjet"
-            data-i18n-placeholder="rechercher_projet"
-            placeholder="Rechercher par titre ou client..."
-        >
-
-        <!-- Filtre par statut -->
-        <select id="filtreStatut">
-            <option value="" data-i18n="tous_statuts">Tous les statuts</option>
-            <option value="En attente" data-i18n="en_attente">En attente</option>
-            <option value="En cours" data-i18n="en_cours">En cours</option>
-            <option value="Terminé" data-i18n="termine">Terminé</option>
-            <option value="Annulé" data-i18n="annule">Annulé</option>
-        </select>
-
-        <!-- Filtre par client -->
-        <select id="filtreClient">
-            <option value="" data-i18n="tous_clients">Tous les clients</option>
-        </select>
-
-        <!-- Tableau des projets -->
-        <table>
-            <thead>
-                <tr>
-                    <th data-i18n="id">ID</th>
-                    <th data-i18n="titre">Titre</th>
-                    <th data-i18n="client">Client</th>
-                    <th id="triBudget" style="cursor: pointer;" data-i18n="budget">
-                        Budget ↕
-                    </th>
-                    <th data-i18n="statut">Statut</th>
-                    <th data-i18n="actions">Actions</th>
-                </tr>
-            </thead>
-
-            <tbody id="projetsTable"></tbody>
-        </table>
-
-        <p id="emptyMessage"></p>
-
-        <!-- Pagination -->
-        <div class="pagination">
-
-            <button type="button" id="precedent" data-i18n="precedent">
-                Précédent
-            </button>
-
-            <div id="numerosPages"></div>
-
-            <button type="button" id="suivant" data-i18n="suivant">
-                Suivant
-            </button>
-
-        </div>
-
-    </main>
-
-    <!-- Fenêtre des détails du projet -->
-    <div id="modalProjet" class="modal">
-
-        <div class="modal-content projet-details">
-
-            <!-- En-tête -->
-            <div class="projet-header">
-
-                <div>
-                    <span class="projet-label" data-i18n="projet">PROJET</span>
-
-                    <h2 data-i18n="details_projet">
-                        Détails du projet
-                    </h2>
-                </div>
-
-                <button type="button" id="fermerModal" class="btn-fermer">
-                    ×
-                </button>
-
-            </div>
-
-            <div class="projet-separateur"></div>
-
-            <!-- Informations du projet -->
-            <div class="projet-informations">
-
-                <!-- Première colonne -->
-                <div class="projet-card">
-
-                    <h3 data-i18n="infos_gen">Informations générales</h3>
-
-                    <div class="projet-info">
-                        <span data-i18n="id">ID</span>
-                        <strong id="detailId"></strong>
-                    </div>
-
-                    <div class="projet-info">
-                        <span data-i18n="titre">Titre</span>
-                        <strong id="detailTitre"></strong>
-                    </div>
-
-                    <div class="projet-info">
-                        <span data-i18n="description">Description</span>
-                        <strong id="detailDescription"></strong>
-                    </div>
-
-                    <div class="projet-info">
-                        <span data-i18n="statut">Statut</span>
-                        <strong id="detailStatut"></strong>
-                    </div>
-
-                    <div class="projet-info">
-                        <span data-i18n="priorite">Priorité</span>
-                        <strong id="detailPriorite"></strong>
-                    </div>
-
-                </div>
-
-                <!-- Deuxième colonne -->
-                <div class="projet-card">
-
-                    <h3 data-i18n="infos_comp">Informations complémentaires</h3>
-
-                    <div class="projet-info">
-                        <span data-i18n="client">Client</span>
-                        <strong id="detailClient"></strong>
-                    </div>
-
-                    <div class="projet-info">
-                        <span data-i18n="budget">Budget</span>
-                        <strong id="detailBudget"></strong>
-                    </div>
-
-                    <div class="projet-info">
-                        <span data-i18n="date_debut">Date début</span>
-                        <strong id="detailDebut"></strong>
-                    </div>
-
-                    <div class="projet-info">
-                        <span data-i18n="date_fin">Date fin</span>
-                        <strong id="detailFin"></strong>
-                    </div>
-
-                </div>
-
-            </div>
-
-            <!-- Bouton retourner -->
-            <div class="projet-footer">
-
-                <button type="button" id="btnRetourner" class="btn-retourner" data-i18n="retourner">
-                    Retourner
-                </button>
-
-            </div>
-
-        </div>
-
+    <div class="barre-outils">
+      <input type="text" id="rechercheProjet" data-i18n-placeholder="rechercher_projet" placeholder="Rechercher par titre ou client...">
+      <select id="filtreStatut">
+        <option value="" data-i18n="tous_statuts">Tous les statuts</option>
+        <option value="En attente" data-i18n="en_attente">En attente</option>
+        <option value="En cours" data-i18n="en_cours">En cours</option>
+        <option value="Terminé" data-i18n="termine">Terminé</option>
+        <option value="Annulé" data-i18n="annule">Annulé</option>
+      </select>
+      <select id="filtreClient">
+        <option value="" data-i18n="tous_clients">Tous les clients</option>
+      </select>
+      <a href="projet-form.html" class="btn btn-rouge" data-i18n="ajouter_projet">Ajouter un projet</a>
     </div>
 
-    <!-- JavaScript -->
-    <script src="../../js/i18n.js"></script>
-    <script src="../../js/alert.js"></script>
-    <script src="../../js/projet.js"></script>
-    <script src="../../js/navbar.js"></script>
+    <div class="carte-tableau">
+      <div class="defilement">
+        <table>
+          <thead>
+            <tr>
+              <th data-i18n="id">ID</th>
+              <th data-i18n="titre">Titre</th>
+              <th data-i18n="client">Client</th>
+              <th id="triBudget" data-i18n="tri_budget">Budget ↕</th>
+              <th data-i18n="statut">Statut</th>
+              <th data-i18n="actions">Actions</th>
+            </tr>
+          </thead>
+          <tbody id="projetsTable"></tbody>
+        </table>
+      </div>
 
+      <div class="pagination">
+        <button type="button" id="precedent" data-i18n="precedent">Précédent</button>
+        <div id="numerosPages"></div>
+        <button type="button" id="suivant" data-i18n="suivant">Suivant</button>
+      </div>
+
+      <p id="emptyMessage"></p>
+    </div>
+  </main>
+
+  <div class="footer">© 2026 Freebird</div>
+
+  <div id="modalProjet" class="modal">
+    <div class="projet-details">
+      <div class="projet-header">
+        <h2 data-i18n="details_projet">Détails du projet</h2>
+        <button type="button" id="fermerModal">×</button>
+      </div>
+      <div class="projet-informations">
+        <div class="projet-info"><span data-i18n="id">ID</span><strong id="detailId"></strong></div>
+        <div class="projet-info"><span data-i18n="titre">Titre</span><strong id="detailTitre"></strong></div>
+        <div class="projet-info"><span data-i18n="description">Description</span><strong id="detailDescription"></strong></div>
+        <div class="projet-info"><span data-i18n="statut">Statut</span><strong id="detailStatut"></strong></div>
+        <div class="projet-info"><span data-i18n="priorite">Priorité</span><strong id="detailPriorite"></strong></div>
+        <div class="projet-info"><span data-i18n="client">Client</span><strong id="detailClient"></strong></div>
+        <div class="projet-info"><span data-i18n="budget">Budget</span><strong id="detailBudget"></strong></div>
+        <div class="projet-info"><span data-i18n="date_debut">Date début</span><strong id="detailDebut"></strong></div>
+        <div class="projet-info"><span data-i18n="date_fin">Date fin</span><strong id="detailFin"></strong></div>
+      </div>
+      <button type="button" id="btnRetourner" class="btn btn-vert" data-i18n="retourner">Retourner</button>
+    </div>
+  </div>
+
+  <script src="../../js/i18n.js"></script>
+  <script>
+    TRADUCTIONS.fr.sous_projets = "Gérez la liste de vos projets.";
+    TRADUCTIONS.ar.sous_projets = "دبر قائمة مشاريعك.";
+    TRADUCTIONS.en.sous_projets = "Manage your project list.";
+  </script>
+  <script src="../../js/alert.js"></script>
+  <script src="../../js/projet.js"></script>
+  <script src="../../js/navbar.js"></script>
 </body>
 </html>

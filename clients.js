@@ -29,23 +29,15 @@ function ecrire(cle, tableau) {
 /* =====================================================
    2. ÉLÉMENTS DE LA PAGE
    ===================================================== */
-const zoneFormulaire = document.getElementById("zone-formulaire");
-const formulaire     = document.getElementById("formulaire");
-const titreFormulaire = document.getElementById("titre-formulaire");
-const messageErreur  = document.getElementById("message-erreur");
 const listeClients   = document.getElementById("liste-clients");
 const messageVide    = document.getElementById("message-vide");
 const compteur       = document.getElementById("compteur");
 const champRecherche = document.getElementById("recherche");
 
-const champNom        = document.getElementById("nom");
-const champEntreprise = document.getElementById("entreprise");
-const champEmail      = document.getElementById("email");
-const champTelephone  = document.getElementById("telephone");
-const champAdresse    = document.getElementById("adresse");
-
-// Si on modifie un client, on garde son id ici. Sinon : null (= nouveau client)
-let idEnModification = null;
+// Pagination
+const PAR_PAGE = 10;
+let pageActuelle = 1;
+const pagination = document.getElementById("pagination");
 
 
 /* =====================================================
@@ -71,16 +63,6 @@ function formaterDate(date) {
   return morceaux[2] + "/" + morceaux[1] + "/" + morceaux[0];
 }
 
-// Prochain identifiant = le plus grand id existant + 1
-function prochainId(clients) {
-  let max = 0;
-  for (const c of clients) {
-    if (c.id_client > max) max = c.id_client;
-  }
-  return max + 1;
-}
-
-
 /* =====================================================
    4. AFFICHER LE TABLEAU
    ===================================================== */
@@ -95,9 +77,15 @@ function afficherClients() {
     return texte.includes(recherche);
   });
 
+  // Pagination : on garde seulement les éléments de la page actuelle
+  const nombrePages = Math.ceil(resultat.length / PAR_PAGE);
+  if (pageActuelle > nombrePages) pageActuelle = nombrePages || 1;
+  const debut = (pageActuelle - 1) * PAR_PAGE;
+  const elementsPage = resultat.slice(debut, debut + PAR_PAGE);
+
   // On fabrique une ligne de tableau pour chaque client
   let html = "";
-  for (const c of resultat) {
+  for (const c of elementsPage) {
     html += "<tr>" +
               "<td><b>" + echapper(c.nom) + "</b></td>" +
               "<td>" + echapper(c.entreprise || "—") + "</td>" +
@@ -116,111 +104,9 @@ function afficherClients() {
   // Compteur et message "aucun client"
   compteur.textContent = resultat.length + " client(s) affiché(s) sur " + clients.length;
   messageVide.hidden = resultat.length > 0;
+
+  afficherPagination(nombrePages);
 }
-
-
-/* =====================================================
-   5. FORMULAIRE : ouvrir, fermer, remplir
-   ===================================================== */
-function ouvrirFormulaire(client) {
-  messageErreur.textContent = "";
-
-  if (client) {
-    // Modification : on remplit les champs avec les infos du client
-    idEnModification = client.id_client;
-    titreFormulaire.textContent = "Modifier le client";
-    champNom.value        = client.nom;
-    champEntreprise.value = client.entreprise || "";
-    champEmail.value      = client.email;
-    champTelephone.value  = client.telephone;
-    champAdresse.value    = client.adresse || "";
-  } else {
-    // Nouveau client : champs vides
-    idEnModification = null;
-    titreFormulaire.textContent = "Nouveau client";
-    formulaire.reset();
-  }
-
-  zoneFormulaire.hidden = false;
-  champNom.focus();
-  zoneFormulaire.scrollIntoView({ behavior: "smooth", block: "center" });
-}
-
-function fermerFormulaire() {
-  zoneFormulaire.hidden = true;
-  formulaire.reset();
-  idEnModification = null;
-  messageErreur.textContent = "";
-}
-
-
-/* =====================================================
-   6. ENREGISTRER (ajout ou modification)
-   ===================================================== */
-formulaire.addEventListener("submit", function (evenement) {
-  evenement.preventDefault();   // empêche le rechargement de la page
-
-  // On récupère ce que l'utilisateur a écrit
-  const nom        = champNom.value.trim();
-  const entreprise = champEntreprise.value.trim();
-  const email      = champEmail.value.trim();
-  const telephone  = champTelephone.value.trim();
-  const adresse    = champAdresse.value.trim();
-
-  // --- Vérifications ---
-  if (nom === "") {
-    messageErreur.textContent = "Le nom est obligatoire.";
-    return;
-  }
-  if (!/^[^\s@]+@[^\s@]+\.[^\s@]+$/.test(email)) {
-    messageErreur.textContent = "L'adresse e-mail n'est pas valide.";
-    return;
-  }
-  if (telephone === "") {
-    messageErreur.textContent = "Le téléphone est obligatoire.";
-    return;
-  }
-
-  const clients = lire(CLE_CLIENTS);
-
-  // Deux clients ne doivent pas avoir le même e-mail
-  const emailDejaUtilise = clients.some(function (c) {
-    return c.email.toLowerCase() === email.toLowerCase() && c.id_client !== idEnModification;
-  });
-  if (emailDejaUtilise) {
-    messageErreur.textContent = "Un client avec cet e-mail existe déjà.";
-    return;
-  }
-
-  // --- Enregistrement ---
-  if (idEnModification === null) {
-    // NOUVEAU client
-    clients.push({
-      id_client: prochainId(clients),
-      nom: nom,
-      email: email,
-      telephone: telephone,
-      entreprise: entreprise,
-      adresse: adresse,
-      date_creation: aujourdhui()
-    });
-  } else {
-    // MODIFICATION : on cherche le client et on change ses champs
-    for (const c of clients) {
-      if (c.id_client === idEnModification) {
-        c.nom = nom;
-        c.email = email;
-        c.telephone = telephone;
-        c.entreprise = entreprise;
-        c.adresse = adresse;
-      }
-    }
-  }
-
-  ecrire(CLE_CLIENTS, clients);
-  fermerFormulaire();
-  afficherClients();
-});
 
 
 /* =====================================================
@@ -249,20 +135,41 @@ function supprimerClient(id) {
 }
 
 
+// Boutons : Précédent, 1, 2, 3..., Suivant
+function afficherPagination(nombrePages) {
+  pagination.innerHTML = "";
+  if (nombrePages === 0) return;
+
+  function creerBouton(texte, page, desactive) {
+    const bouton = document.createElement("button");
+    bouton.type = "button";
+    bouton.textContent = texte;
+    bouton.disabled = desactive;
+    if (texte === page && page === pageActuelle) bouton.classList.add("active");
+    bouton.addEventListener("click", function () {
+      pageActuelle = page;
+      afficherClients();
+    });
+    pagination.appendChild(bouton);
+  }
+
+  creerBouton("Précédent", pageActuelle - 1, pageActuelle === 1);
+  for (let i = 1; i <= nombrePages; i++) creerBouton(i, i, false);
+  creerBouton("Suivant", pageActuelle + 1, pageActuelle === nombrePages);
+}
+
+
 /* =====================================================
    8. ÉVÉNEMENTS (clics, recherche...)
    ===================================================== */
 
 // Bouton "+ Nouveau client"
 document.getElementById("btn-nouveau").addEventListener("click", function () {
-  ouvrirFormulaire(null);
+  window.location.href = "ajouterClient.html";
 });
 
-// Bouton "Annuler"
-document.getElementById("btn-annuler").addEventListener("click", fermerFormulaire);
-
 // Recherche : on réaffiche à chaque lettre tapée
-champRecherche.addEventListener("input", afficherClients);
+champRecherche.addEventListener("input", revenirPage1);
 
 // Clics sur "Modifier" et "Supprimer" dans le tableau
 listeClients.addEventListener("click", function (evenement) {
@@ -272,8 +179,7 @@ listeClients.addEventListener("click", function (evenement) {
   const id = Number(bouton.dataset.id);
 
   if (bouton.dataset.action === "modifier") {
-    const client = lire(CLE_CLIENTS).find(function (c) { return c.id_client === id; });
-    if (client) ouvrirFormulaire(client);
+    window.location.href = "modifierClient.html?id=" + id;
   }
 
   if (bouton.dataset.action === "supprimer") {
@@ -283,6 +189,13 @@ listeClients.addEventListener("click", function (evenement) {
 
 // Si les données changent dans un autre onglet, on met à jour
 window.addEventListener("storage", afficherClients);
+
+
+// Un nouveau filtre ou une nouvelle recherche : retour à la page 1
+function revenirPage1() {
+  pageActuelle = 1;
+  afficherClients();
+}
 
 
 /* =====================================================

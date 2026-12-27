@@ -1,0 +1,69 @@
+<!DOCTYPE html>
+<html lang="fr">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Freebird - Modifier le client</title>
+<link rel="stylesheet" href="clients.css">
+<link rel="stylesheet" href="css/navbar.css">
+
+</head>
+
+<body>
+
+  <!-- ===== BARRE DU HAUT ===== -->
+   <div id="navbar"></div>
+
+
+  <div class="contenu">
+
+    <!-- ===== FORMULAIRE ===== -->
+    <div class="carte-formulaire" id="zone-formulaire">
+      <h2 id="titre-formulaire">Modifier le client</h2>
+
+      <form id="formulaire" novalidate>
+        <div class="grille-formulaire">
+
+          <div class="champ">
+            <label for="nom">Nom *</label>
+            <input type="text" id="nom" placeholder="Ex : Sara Alaoui">
+          </div>
+
+          <div class="champ">
+            <label for="entreprise">Entreprise (facultatif)</label>
+            <input type="text" id="entreprise" placeholder="Ex : Atlas Design">
+          </div>
+
+          <div class="champ">
+            <label for="email">E-mail *</label>
+            <input type="email" id="email" placeholder="exemple@mail.com">
+          </div>
+
+          <div class="champ">
+            <label for="telephone">Téléphone *</label>
+            <input type="text" id="telephone" placeholder="06 00 00 00 00">
+          </div>
+
+          <div class="champ large">
+            <label for="adresse">Adresse</label>
+            <input type="text" id="adresse" placeholder="Ex : 12 rue des Roses, Casablanca">
+          </div>
+
+        </div>
+
+        <p class="erreur" id="message-erreur"></p>
+
+        <button type="submit" class="btn btn-vert" id="btn-enregistrer">Enregistrer</button>
+        <button type="button" class="btn btn-contour" id="btn-annuler">Annuler</button>
+      </form>
+    </div>
+
+  </div>
+
+  <div class="footer">© 2026 Freebird – Tous droits réservés</div>
+  
+<script src="js/i18n.js"></script>
+<script src="js/navbar.js"></script>
+  <script src="modifierClient.js"></script>
+</body>
+</html>

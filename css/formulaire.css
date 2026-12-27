@@ -1,0 +1,11 @@
+/* Formulaires : même style que Clients et Tâches (à charger après projet.css) */
+.carte-formulaire { background: white; border: 1px solid #e0e0e0; border-left: 6px solid #e11d48; border-radius: 12px; padding: 25px; }
+.carte-formulaire h1 { font-size: 24px; }
+.grille-formulaire { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin-bottom: 15px; }
+.champ.large { grid-column: 1 / -1; }
+.champ label { display: block; margin-bottom: 5px; font-size: 14px; font-weight: bold; }
+.champ input, .champ select, .champ textarea { width: 100%; padding: 10px 12px; border: 1px solid #ccc; border-radius: 8px; font-family: Arial, sans-serif; font-size: 15px; background: white; }
+.champ input:focus, .champ select:focus, .champ textarea:focus { outline: none; border-color: #16a34a; }
+.erreur { min-height: 20px; margin-bottom: 12px; color: #e11d48; font-size: 14px; font-weight: bold; }
+.btn-contour { border-color: #16a34a; background: white; color: #16a34a; }
+@media (max-width: 700px) { .grille-formulaire { grid-template-columns: 1fr; } }

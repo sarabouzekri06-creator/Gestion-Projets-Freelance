@@ -1,428 +1,69 @@
+/* Même style que les pages Clients et Tâches */
+* { margin: 0; padding: 0; box-sizing: border-box; }
+body { font-family: Arial, sans-serif; color: #222; background: #f4f8f5; line-height: 1.5; }
+a { text-decoration: none; }
 
-/* RESET */
-* {
-    margin: 0;
-    padding: 0;
-    box-sizing: border-box;
-}
+.contenu { max-width: 1150px; margin: 0 auto; padding: 30px 20px 50px; }
+h1 { font-size: 32px; color: #16a34a; }
+.sous-titre { color: #666; margin-bottom: 25px; }
 
-/* BODY */
-body {
-    font-family: Arial, sans-serif;
-    background-color: #f4f8f5;
-    color: #263b2d;
-    min-height: 100vh;
-}
+.btn { display: inline-block; padding: 9px 20px; border: 2px solid transparent; border-radius: 25px; font-size: 14px; font-weight: bold; cursor: pointer; }
+.btn-vert { background: #16a34a; color: white; }
+.btn-rouge { background: #e11d48; color: white; }
+.btn:hover { opacity: 0.8; }
 
-/* NAVBAR */
-#navbar {
-    width: 100%;
-    margin: 0;
-    padding: 0;
-}
+.barre-outils { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 20px; }
+.barre-outils input { flex: 1; min-width: 200px; }
+.barre-outils input, .barre-outils select { padding: 10px 14px; border: 1px solid #ccc; border-radius: 25px; font-size: 14px; background: white; }
+.barre-outils input:focus, .barre-outils select:focus { outline: none; border-color: #16a34a; }
 
-/* CONTENEUR PRINCIPAL */
-.container {
-    width: 90%;
-    max-width: 1200px;
-    margin: 40px auto;
-}
+.carte-tableau { background: white; border: 1px solid #e0e0e0; border-radius: 12px; padding: 20px; }
+.defilement { overflow-x: auto; }
+table { width: 100%; border-collapse: collapse; font-size: 14px; }
+th { text-align: start; padding: 12px 10px; background: #e8f7ee; color: #0f6b31; }
+td { padding: 12px 10px; border-bottom: 1px solid #eee; }
+tr:hover td { background: #fafafa; }
+#triBudget { cursor: pointer; }
+td select { padding: 5px 8px; border: 1px solid #ccc; border-radius: 8px; background: white; }
 
-/* TITRE */
-h1 {
-    color: #1d5938;
-    margin-bottom: 25px;
-    font-size: 28px;
-    text-align:center;
-}
+/* boutons d'action : Voir, Modifier, Supprimer, Tâche */
+td button { padding: 5px 12px; margin: 2px; font-size: 13px; font-weight: bold; border: 2px solid #16a34a; border-radius: 15px; background: none; color: #16a34a; cursor: pointer; }
+td:last-child button:nth-child(3) { border-color: #e11d48; color: #e11d48; }
 
-/* BOUTON AJOUTER */
-body main > button {
-    background: #237a48;
-    border: none;
-    padding: 12px 18px;
-    border-radius: 7px;
-    margin-bottom: 25px;
-    cursor: pointer;
-}
+#emptyMessage { text-align: center; color: #888; padding-top: 15px; }
+.pagination, #numerosPages { display: flex; justify-content: center; flex-wrap: wrap; gap: 6px; }
+.pagination { margin-top: 18px; }
+.pagination button { padding: 6px 13px; border: 2px solid #16a34a; border-radius: 15px; background: white; color: #16a34a; font-weight: bold; cursor: pointer; }
+.pagination button.active { background: #16a34a; color: white; }
+.pagination button:disabled { opacity: 0.4; cursor: not-allowed; }
 
-body main > button:hover {
-    background: #185c34;
-}
+.footer { text-align: center; padding: 20px; background: #222; color: white; font-size: 14px; }
 
-body main > button a {
-    color: white;
-    text-decoration: none;
-    font-size: 14px;
-    font-weight: bold;
-}
+.modal { display: none; position: fixed; inset: 0; z-index: 1000; padding: 20px; background: rgba(0,0,0,0.5); justify-content: center; align-items: center; }
+.projet-details { width: 100%; max-width: 650px; max-height: 90vh; overflow-y: auto; padding: 25px; background: white; border-left: 6px solid #e11d48; border-radius: 12px; }
+.projet-header { display: flex; justify-content: space-between; margin-bottom: 20px; }
+#fermerModal { border: none; background: none; color: #e11d48; font-size: 26px; cursor: pointer; }
+.projet-informations { display: grid; grid-template-columns: 1fr 1fr; gap: 15px; margin-bottom: 20px; }
+.projet-info span { display: block; color: #666; font-size: 13px; }
+.projet-info strong { overflow-wrap: anywhere; }
 
-/* RECHERCHE ET FILTRES */
-#rechercheProjet,
-#filtreStatut,
-#filtreClient {
-    padding: 12px 15px;
-    border: 1px solid #d5e0d7;
-    border-radius: 7px;
-    background: white;
-    color: #263b30;
-    font-size: 14px;
-    margin: 5px 8px 20px 0;
-    outline: none;
-}
-
-#rechercheProjet {
-    width: 300px;
-    max-width: 100%;
-}
-
-#rechercheProjet:focus,
-#filtreStatut:focus,
-#filtreClient:focus {
-    border-color: #237a48;
-}
-
-/* TABLEAU */
-table {
-    width: 100%;
-    border-collapse: collapse;
-    background: white;
-    border-radius: 12px;
-    overflow: hidden;
-    box-shadow: 0 3px 12px rgba(0, 0, 0, 0.06);
-}
-
-thead {
-    background: #e5f1e8;
-}
-
-th {
-    color: #205d38;
-    font-weight: bold;
-}
-
-th,
-td {
-    padding: 15px 12px;
-    text-align: left;
-    border-bottom: 1px solid #e8eee9;
-    font-size: 13px;
-}
-
-th#triBudget {
-    cursor: pointer;
-}
-
-th#triBudget:hover {
-    background: #d5e8da;
-}
-
-tbody tr:hover {
-    background: #f7faf7;
-}
-
-/* BOUTONS ACTIONS */
-td button {
-    padding: 7px 10px;
-    border: none;
-    border-radius: 5px;
-    cursor: pointer;
-    margin: 2px;
-    font-size: 12px;
-}
-
-.btn-view {
-    background: #e5f1e8;
-    color: #237a48;
-}
-
-.btn-edit {
-    background: #fff1d6;
-    color: #946414;
-}
-
-.btn-delete {
-    background: #fde8e8;
-    color: #bd3030;
-}
-
-td button:hover {
-    opacity: 0.8;
-}
-
-/* MESSAGE VIDE */
-#emptyMessage {
-    text-align: center;
-    color: #89958d;
-    margin-top: 20px;
-}
-
-/* PAGINATION */
-.pagination {
-    display: flex;
-    justify-content: center;
-    align-items: center;
-    gap: 10px;
-    margin: 30px 0;
-}
-
-.pagination button,
-#numerosPages button {
-    padding: 8px 13px;
-    border: none;
-    border-radius: 5px;
-    background: #e5f1e8;
-    color: #237a48;
-    cursor: pointer;
-    margin: 2px;
-}
-
-.pagination button:hover,
-#numerosPages button:hover {
-    background: #cfe5d5;
-}
-
-#numerosPages button.active {
-    background: #237a48;
-    color: white;
-}
-
-/* MODAL */
-.modal {
-    display: none;
-    position: fixed;
-    z-index: 1000;
-    top: 0;
-    left: 0;
-    width: 100%;
-    height: 100%;
-    background: rgba(0, 0, 0, 0.5);
-    justify-content: center;
-    align-items: center;
-}
-
-.modal.active {
-    display: flex;
-}
-
-.modal-content {
-    position: relative;
-    background: white;
-    width: 90%;
-    max-width: 500px;
-    padding: 25px;
-    border-radius: 12px;
-    border-top: 5px solid #237a48;
-}
-
-.modal-content h2 {
-    color: #1d5938;
-    margin-bottom: 20px;
-}
-
-.modal-content p {
-    color: #263b2d;
-    margin-bottom: 12px;
-    font-size: 14px;
-}
-
-.btn-fermer {
-    position: absolute;
-    top: 10px;
-    right: 12px;
-    background: #fde8e8;
-    color: #bd3030;
-    border: none;
-    border-radius: 5px;
-    padding: 5px 10px;
-    font-size: 20px;
-    cursor: pointer;
-}
-
-/* RESPONSIVE */
-@media (max-width: 768px) {
-    .container {
-        width: 94%;
-        margin: 25px auto;
-    }
-
-    h1 {
-        font-size: 24px;
-    }
-
-    #rechercheProjet,
-    #filtreStatut,
-    #filtreClient {
-        width: 100%;
-        margin-bottom: 10px;
-    }
-
-    table {
-        display: block;
-        overflow-x: auto;
-        white-space: nowrap;
-    }
-
-    .modal-content {
-        padding: 20px;
-    }
+@media (max-width: 700px) {
+  .barre-outils { flex-direction: column; }
+  .projet-informations { grid-template-columns: 1fr; }
 }
 
 
-/* MODAL PROJET */
-.modal {
-    display: none;
-    position: fixed;
-    z-index: 1000;
-    inset: 0;
-    width: 100%;
-    height: 100%;
-    background-color: rgba(0, 0, 0, 0.5);
-    justify-content: center;
-    align-items: center;
-    padding: 20px;
-}
 
-/* FENETRE DETAILS */
-.projet-details {
-    width: 95vw;
-    max-width: 1150px; /* Avant : 1050px */
-    margin: auto;
-    padding: 35px;
-    background: #ffffff;
-    border-radius: 16px;
-    max-height: 90vh;
-    overflow-y: auto;
-    box-sizing: border-box;
-}
+/* Voir : gris */
+td:last-child button:nth-child(1) { background: #e5e7eb; border-color: #e5e7eb; color: #374151; }
 
-/* EN-TETE */
-.projet-header {
-    display: flex;
-    justify-content: space-between;
-    align-items: center;
-    gap: 15px;
-}
+/* Modifier : beige / jaune */
+td:last-child button:nth-child(2) { background: #fef3c7; border-color: #fef3c7; color: #92400e; }
 
-.projet-label {
-    color: #237a48;
-    font-size: 12px;
-    font-weight: bold;
-    letter-spacing: 2px;
-}
+/* Supprimer : rouge */
+td:last-child button:nth-child(3) { background: #fee2e2; border-color: #fee2e2; color: #b91c1c; }
 
-.projet-header h2 {
-    color: #263b2d;
-    margin-top: 8px;
-    font-size: 25px;
-}
+/* CSV (factures) ou + tâche (projets) : vert */
+td:last-child button:nth-child(4) { background: #dcfce7; border-color: #dcfce7; color: #166534; }
 
-.projet-separateur {
-    height: 1px;
-    background: #e5eee7;
-    margin: 22px 0;
-}
-
-/* DEUX COLONNES */
-.projet-informations {
-    display: grid;
-    grid-template-columns: repeat(2, minmax(0, 1fr));
-    gap: 20px;
-}
-
-/* CARTES */
-.projet-card {
-    background: #f7faf7;
-    border: 1px solid #e5eee7;
-    border-radius: 12px;
-    padding: 25px;
-    min-width: 0;
-}
-
-.projet-card h3 {
-    color: #237a48;
-    font-size: 16px;
-    margin-bottom: 22px;
-}
-
-/* INFORMATIONS */
-.projet-info {
-    display: flex;
-    flex-direction: column;
-    gap: 7px;
-    margin-bottom: 18px;
-    min-width: 0;
-}
-
-.projet-info span {
-    color: #829087;
-    font-size: 13px;
-}
-
-.projet-info strong {
-    color: #263b2d;
-    font-size: 14px;
-    overflow-wrap: anywhere;
-}
-
-/* BOUTON RETOURNER */
-.projet-footer {
-    display: flex;
-    justify-content: flex-end;
-    margin-top: 25px;
-    padding-top: 20px;
-    border-top: 1px solid #e5eee7;
-}
-
-.btn-retourner {
-    background-color: #237a48;
-    color: white;
-    border: none;
-    padding: 12px 25px;
-    border-radius: 7px;
-    font-size: 14px;
-    font-weight: bold;
-    cursor: pointer;
-    transition: 0.2s;
-}
-
-.btn-retourner:hover {
-    background-color: #185c34;
-}
-
-/* RESPONSIVE */
-@media (max-width: 650px) {
-
-    .modal {
-        padding: 10px;
-    }
-
-    .projet-details {
-        width: 100%;
-        padding: 20px;
-    }
-
-    .projet-informations {
-        grid-template-columns: 1fr;
-    }
-
-    .projet-header h2 {
-        font-size: 20px;
-    }
-}
-
-/* CORRECTION LARGEUR MODAL PROJET */
-#modalProjet .modal-content.projet-details {
-    width: 50% !important;
-    max-width: 1150px !important;
-    padding: 35px;
-    border-top: none;
-    border-radius: 16px;
-    box-sizing: border-box;
-}
-
-td select {
-    width: 100%;
-    max-width: 150px;
-    padding: 6px 8px;
-}
+td:last-child button:hover { filter: brightness(0.94); }

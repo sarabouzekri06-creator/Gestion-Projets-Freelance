@@ -379,7 +379,16 @@ tdStatut.append(selectStatut);
         });
 
 
-        tdActions.append(btnVoir, btnModifier, btnSupprimer);
+        // BOUTON CSV
+        const btnCsv = document.createElement("button");
+        btnCsv.textContent = "CSV";
+
+        btnCsv.addEventListener("click", function() {
+            exporterFacture(facture);
+        });
+
+
+        tdActions.append(btnVoir, btnModifier, btnSupprimer, btnCsv);
 
         ligne.append(
             tdNumero,
@@ -601,6 +610,39 @@ suivant.addEventListener("click", function() {
     afficherFactures();
 
 });
+
+
+// EXPORTER UNE FACTURE EN CSV
+
+function exporterFacture(facture) {
+
+    const client = trouverClient(facture.id_client);
+    const projet = trouverProjet(facture.id_projet);
+
+    const lignes = [
+        ["Numéro", "Client", "Email", "Téléphone", "Projet", "Montant (DH)",
+         "Date d'émission", "Date d'échéance", "Statut"],
+        [facture.numero_facture,
+         client ? client.nom : "", client ? client.email : "", client ? client.telephone : "",
+         projet ? projet.titre : "", facture.montant_total,
+         facture.date_emission, facture.date_echeance, facture.statut]
+    ];
+
+    // point-virgule pour Excel en français
+    const csv = lignes.map(function(ligne) {
+        return ligne.map(function(valeur) {
+            return '"' + String(valeur ?? "").replace(/"/g, '""') + '"';
+        }).join(";");
+    }).join("\r\n");
+
+    // \uFEFF : pour les accents et l'arabe
+    const blob = new Blob(["\uFEFF" + csv], { type: "text/csv;charset=utf-8" });
+    const lien = document.createElement("a");
+    lien.href = URL.createObjectURL(blob);
+    lien.download = facture.numero_facture + ".csv";
+    lien.click();
+    URL.revokeObjectURL(lien.href);
+}
 
 
 // INITIALISATION

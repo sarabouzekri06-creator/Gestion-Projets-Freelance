@@ -5,19 +5,14 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Freebird - Clients</title>
 <link rel="stylesheet" href="clients.css">
+<link rel="stylesheet" href="css/navbar.css">
+
 </head>
 
 <body>
 
   <!-- ===== BARRE DU HAUT ===== -->
-  <div class="navbar">
-    <div class="logo">Free<span>bird</span></div>
-
-    <div>
-      <a href="dashboard.html" class="btn btn-contour">Tableau de bord</a>
-      <a href="clients.html" class="btn btn-vert">Clients</a>
-    </div>
-  </div>
+  <div id="navbar"></div>
 
   <div class="contenu">
 
@@ -28,47 +23,6 @@
     <div class="barre-outils">
       <input type="text" id="recherche" placeholder="🔍 Rechercher (nom, entreprise, e-mail...)">
       <button id="btn-nouveau" class="btn btn-rouge">+ Nouveau client</button>
-    </div>
-
-    <!-- ===== FORMULAIRE (caché au départ) ===== -->
-    <div class="carte-formulaire" id="zone-formulaire" hidden>
-      <h2 id="titre-formulaire">Nouveau client</h2>
-
-      <form id="formulaire" novalidate>
-        <div class="grille-formulaire">
-
-          <div class="champ">
-            <label for="nom">Nom *</label>
-            <input type="text" id="nom" placeholder="Ex : Sara Alaoui">
-          </div>
-
-          <div class="champ">
-            <label for="entreprise">Entreprise (facultatif)</label>
-            <input type="text" id="entreprise" placeholder="Ex : Atlas Design">
-          </div>
-
-          <div class="champ">
-            <label for="email">E-mail *</label>
-            <input type="email" id="email" placeholder="exemple@mail.com">
-          </div>
-
-          <div class="champ">
-            <label for="telephone">Téléphone *</label>
-            <input type="text" id="telephone" placeholder="06 00 00 00 00">
-          </div>
-
-          <div class="champ large">
-            <label for="adresse">Adresse</label>
-            <input type="text" id="adresse" placeholder="Ex : 12 rue des Roses, Casablanca">
-          </div>
-
-        </div>
-
-        <p class="erreur" id="message-erreur"></p>
-
-        <button type="submit" class="btn btn-vert" id="btn-enregistrer">Enregistrer</button>
-        <button type="button" class="btn btn-contour" id="btn-annuler">Annuler</button>
-      </form>
     </div>
 
     <!-- ===== TABLEAU DES CLIENTS ===== -->
@@ -92,6 +46,8 @@
         </table>
       </div>
 
+      <div class="pagination" id="pagination"></div>
+
       <p class="vide" id="message-vide" hidden>Aucun client à afficher.</p>
     </div>
 
@@ -99,6 +55,10 @@
 
   <div class="footer">© 2026 Freebird – Tous droits réservés</div>
 
+    <script src="js/i18n.js"></script>
+<script src="js/navbar.js"></script>
+
   <script src="clients.js"></script>
+  <script src="ajouterClient.js"></script>
 </body>
 </html>

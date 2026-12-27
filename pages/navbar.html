@@ -13,7 +13,7 @@
 
     <a href="dashboard.html" class="logo">
         <span class="logo-icon">F</span>
-        <span>FreeBird</span>
+       <span class="logo-nom"><span class="logo-free">Free</span><span class="logo-bird">bird</span></span>
     </a>
 
     <div class="nav-links">
@@ -24,18 +24,22 @@
         <a href="/Gestion-Projets-Freelance/pages/projet/projet-form.html" data-i18n="ajouter_projet">Ajouter un projet</a>
 
         <a href="/Gestion-Projets-Freelance/pages/facture/listFacture.html" data-i18n="factures">Factures</a>
+        
+        <a href="/Gestion-Projets-Freelance/clients.html">Clients</a>
+        <a href="/Gestion-Projets-Freelance/taches.html">Tâches</a>
+
 
     </div>
 
 
     
-    <div class="language-container">
-        <select id="languageSelect" aria-label="Choisir la langue">
-            <option value="fr">🇫🇷 Français</option>
-            <option value="ar">🇲🇦 العربية</option>
-            <option value="en">🇬🇧 English</option>
-        </select>
-    </div>
+   <div class="nav-droite">
+
+    <select id="languageSelect" class="langue-select">
+        <option value="fr">FR</option>
+        <option value="ar">AR</option>
+        <option value="en">EN</option>
+    </select>
     <div class="account-container">
 
         <button id="accountBtn" class="account-circle">
@@ -65,6 +69,7 @@
 
         </div>
 
+    </div>
     </div>
 
 </nav>

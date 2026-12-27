@@ -355,6 +355,7 @@ function appliquerLangue() {
   });
   const select = document.getElementById("languageSelect");
   if (select) select.value = langue;
+    traduireAuto();
 }
 document.addEventListener("change", e => {
   if (e.target.id !== "languageSelect") return;
@@ -398,3 +399,87 @@ function dire(el, cle) {
 }
 CLES["Erreur de chargement des projets"] = "err_projets";
 CLES["Erreur de chargement des clients"] = "err_clients";
+
+
+// ===== Traduction automatique des autres pages : français -> [arabe, anglais] =====
+const TEXTES_AUTO = {
+  // Communs
+  "Modifier": ["تعديل","Edit"], "Supprimer": ["حذف","Delete"], "Voir": ["عرض","View"],
+  "Enregistrer": ["حفظ","Save"], "Annuler": ["إلغاء","Cancel"], "Actions": ["الإجراءات","Actions"],
+  "Précédent": ["السابق","Previous"], "Suivant": ["التالي","Next"],
+  "© 2026 Freebird – Tous droits réservés": ["© 2026 Freebird - جميع الحقوق محفوظة","© 2026 Freebird - All rights reserved"],
+  // Clients
+  "Clients": ["العملاء","Clients"], "Gérez la liste de vos clients.": ["دبر قائمة عملائك.","Manage your client list."],
+  "+ Nouveau client": ["+ عميل جديد","+ New client"], "Nouveau client": ["عميل جديد","New client"],
+  "Modifier le client": ["تعديل العميل","Edit client"], "Nom": ["الاسم","Name"], "Nom *": ["الاسم *","Name *"],
+  "Entreprise": ["الشركة","Company"], "Entreprise (facultatif)": ["الشركة (اختياري)","Company (optional)"],
+  "E-mail": ["البريد الإلكتروني","Email"], "E-mail *": ["البريد الإلكتروني *","Email *"],
+  "Téléphone": ["الهاتف","Phone"], "Téléphone *": ["الهاتف *","Phone *"], "Adresse": ["العنوان","Address"],
+  "Ajouté le": ["تاريخ الإضافة","Added on"], "Aucun client à afficher.": ["لا يوجد عملاء.","No clients to show."],
+  "🔍 Rechercher (nom, entreprise, e-mail...)": ["🔍 ابحث (الاسم، الشركة، البريد...)","🔍 Search (name, company, email...)"],
+  "Voulez-vous vraiment supprimer ce client ?": ["هل تريد حقا حذف هذا العميل؟","Do you really want to delete this client?"],
+  // Tâches
+  "Tâches": ["المهام","Tasks"], "Tâche": ["المهمة","Task"], "Projet": ["المشروع","Project"],
+  "Suivez les tâches de chacun de vos projets.": ["تتبع مهام كل مشروع.","Track the tasks of each project."],
+  "+ Nouvelle tâche": ["+ مهمة جديدة","+ New task"], "Nouvelle tâche": ["مهمة جديدة","New task"],
+  "Modifier la tâche": ["تعديل المهمة","Edit task"], "Titre *": ["العنوان *","Title *"], "Projet *": ["المشروع *","Project *"],
+  "Date de début *": ["تاريخ البداية *","Start date *"], "Date d'échéance *": ["تاريخ الاستحقاق *","Due date *"],
+  "Début": ["البداية","Start"], "Échéance": ["الاستحقاق","Due date"], "Statut": ["الحالة","Status"],
+  "Priorité": ["الأولوية","Priority"], "Description": ["الوصف","Description"],
+  "À faire": ["للإنجاز","To do"], "En cours": ["قيد الإنجاز","In progress"], "Terminée": ["منتهية","Done"],
+  "Basse": ["منخفضة","Low"], "Moyenne": ["متوسطة","Medium"], "Haute": ["عالية","High"],
+  "Tous les projets": ["كل المشاريع","All projects"], "Tous les statuts": ["كل الحالات","All statuses"],
+  "Toutes les priorités": ["كل الأولويات","All priorities"], "-- Choisir un projet --": ["-- اختر مشروعا --","-- Choose a project --"],
+  "🔍 Rechercher une tâche...": ["🔍 ابحث عن مهمة...","🔍 Search a task..."],
+  "Aucune tâche à afficher.": ["لا توجد مهام.","No tasks to show."], "Projet supprimé": ["مشروع محذوف","Deleted project"],
+  "Voulez-vous vraiment supprimer cette tâche ?": ["هل تريد حقا حذف هذه المهمة؟","Do you really want to delete this task?"],
+  // Factures
+  "En attente": ["في الانتظار","Pending"], "Payée": ["مدفوعة","Paid"],
+  "Partiellement payée": ["مدفوعة جزئيا","Partially paid"], "En retard": ["متأخرة","Overdue"],
+  "Client inconnu": ["عميل غير معروف","Unknown client"], "Projet inconnu": ["مشروع غير معروف","Unknown project"],
+  "Aucune facture trouvée.": ["لا توجد فواتير.","No invoices found."],
+  "Voulez-vous vraiment supprimer cette facture ?": ["هل تريد حقا حذف هذه الفاتورة؟","Do you really want to delete this invoice?"],
+  // Tableau de bord
+  "Tableau de bord": ["لوحة التحكم","Dashboard"], "Vue d'ensemble de votre activité freelance.": ["نظرة عامة على نشاطك.","Overview of your freelance activity."],
+  "Projets par statut": ["المشاريع حسب الحالة","Projects by status"], "Factures par statut": ["الفواتير حسب الحالة","Invoices by status"],
+  "Tâches par statut": ["المهام حسب الحالة","Tasks by status"], "Paiements reçus par mois (DH)": ["المدفوعات الشهرية (درهم)","Payments per month (DH)"],
+  "Terminé": ["مكتمل","Completed"], "Annulé": ["ملغى","Cancelled"], "au total": ["في المجموع","total"],
+  "👥 Clients": ["👥 العملاء","👥 Clients"], "📋 Projets en cours": ["📋 مشاريع جارية","📋 Active projects"],
+  "✅ Tâches à terminer": ["✅ مهام متبقية","✅ Tasks left"], "🧾 Total facturé": ["🧾 مجموع الفواتير","🧾 Total invoiced"],
+  "💰 Total encaissé": ["💰 المبلغ المحصل","💰 Total received"], "⏳ Reste à payer": ["⏳ المبلغ المتبقي","⏳ Remaining"],
+  "Réinitialiser": ["إعادة التعيين","Reset"]
+};
+
+function traduireMot(fr) {
+  const l = getLangue();
+  const mots = TEXTES_AUTO[fr.replace(/\s+/g, " ").trim()];
+  if (l === "fr" || !mots) return fr;
+  return fr.replace(fr.trim(), mots[l === "ar" ? 0 : 1]);
+}
+
+function traduireAuto() {
+  const marcheur = document.createTreeWalker(document.body, NodeFilter.SHOW_TEXT);
+  let noeud;
+  while ((noeud = marcheur.nextNode())) {
+    const parent = noeud.parentElement;
+    if (!parent || parent.closest("[data-i18n], script, style")) continue;
+
+    // on garde le texte français d'origine
+    if (noeud.nodeValue !== noeud.traduit) noeud.original = noeud.nodeValue;
+    // la valeur d'une <option> doit rester en français
+    if (parent.tagName === "OPTION" && !parent.hasAttribute("value")) {
+      parent.value = noeud.original.trim();
+    }
+    noeud.traduit = traduireMot(noeud.original);
+    if (noeud.nodeValue !== noeud.traduit) noeud.nodeValue = noeud.traduit;
+  }
+
+  document.querySelectorAll("[placeholder]:not([data-i18n-placeholder])").forEach(el => {
+    el.dataset.original = el.dataset.original || el.placeholder;
+    el.placeholder = traduireMot(el.dataset.original);
+  });
+}
+
+// traduit aussi les fenêtres de confirmation
+const confirmOriginal = window.confirm.bind(window);
+window.confirm = message => confirmOriginal(traduireMot(message));

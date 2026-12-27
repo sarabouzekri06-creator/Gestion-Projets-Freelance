@@ -271,3 +271,23 @@
     cursor: pointer;
     margin-top: 15px;
 }
+
+.nav-droite {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+}
+
+.langue-select {
+    height: 36px;
+    padding: 0 8px;
+    border: 1px solid #ccc;
+    border-radius: 18px;
+    background: white;
+    color: #176b3a;
+    font-weight: bold;
+    cursor: pointer;
+}
+
+.logo-free { color: #e11d48; }  /* rouge */
+.logo-bird { color: #16a34a; }  /* vert */

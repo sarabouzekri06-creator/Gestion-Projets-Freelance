@@ -5,21 +5,15 @@
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>Freebird - Tâches</title>
 <link rel="stylesheet" href="taches.css">
+<link rel="stylesheet" href="css/navbar.css">
+
 </head>
 
 <body>
 
   <!-- ===== BARRE DU HAUT ===== -->
-  <div class="navbar">
-    <div class="logo">Free<span>bird</span></div>
+   <div id="navbar"></div>
 
-    <div>
-      <a href="dashboard.html" class="btn btn-contour">Tableau de bord</a>
-      <a href="clients.html" class="btn btn-contour">Clients</a>
-      <a href="projets.html" class="btn btn-contour">Projets</a>
-      <a href="taches.html" class="btn btn-vert">Tâches</a>
-    </div>
-  </div>
 
   <div class="contenu">
 
@@ -57,67 +51,6 @@
       <button id="btn-nouveau" class="btn btn-rouge">+ Nouvelle tâche</button>
     </div>
 
-    <!-- ===== FORMULAIRE (caché au départ) ===== -->
-    <div class="carte-formulaire" id="zone-formulaire" hidden>
-      <h2 id="titre-formulaire">Nouvelle tâche</h2>
-
-      <form id="formulaire" novalidate>
-        <div class="grille-formulaire">
-
-          <div class="champ">
-            <label for="titre">Titre *</label>
-            <input type="text" id="titre" placeholder="Ex : Créer les maquettes">
-          </div>
-
-          <div class="champ">
-            <label for="projet">Projet *</label>
-            <select id="projet">
-              <option value="">-- Choisir un projet --</option>
-            </select>
-          </div>
-
-          <div class="champ">
-            <label for="date_debut">Date de début *</label>
-            <input type="date" id="date_debut">
-          </div>
-
-          <div class="champ">
-            <label for="date_echeance">Date d'échéance *</label>
-            <input type="date" id="date_echeance">
-          </div>
-
-          <div class="champ">
-            <label for="statut">Statut</label>
-            <select id="statut">
-              <option>À faire</option>
-              <option>En cours</option>
-              <option>Terminée</option>
-            </select>
-          </div>
-
-          <div class="champ">
-            <label for="priorite">Priorité</label>
-            <select id="priorite">
-              <option>Basse</option>
-              <option selected>Moyenne</option>
-              <option>Haute</option>
-            </select>
-          </div>
-
-          <div class="champ large">
-            <label for="description">Description</label>
-            <textarea id="description" rows="3" placeholder="Détails de la tâche (facultatif)"></textarea>
-          </div>
-
-        </div>
-
-        <p class="erreur" id="message-erreur"></p>
-
-        <button type="submit" class="btn btn-vert" id="btn-enregistrer">Enregistrer</button>
-        <button type="button" class="btn btn-contour" id="btn-annuler">Annuler</button>
-      </form>
-    </div>
-
     <!-- ===== TABLEAU DES TÂCHES ===== -->
     <div class="carte-tableau">
       <p class="compteur" id="compteur"></p>
@@ -139,6 +72,8 @@
         </table>
       </div>
 
+      <div class="pagination" id="pagination"></div>
+
       <p class="vide" id="message-vide" hidden>Aucune tâche à afficher.</p>
     </div>
 
@@ -146,6 +81,8 @@
 
   <div class="footer">© 2026 Freebird – Tous droits réservés</div>
 
+   <script src="js/i18n.js"></script>
+<script src="js/navbar.js"></script>
   <script src="taches.js"></script>
 </body>
 </html>

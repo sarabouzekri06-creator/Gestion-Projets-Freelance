@@ -17,24 +17,7 @@ a {
 }
 
 /* ===== Barre du haut ===== */
-.navbar {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding: 15px 40px;
-  background-color: white;
-  border-bottom: 1px solid #ddd;
-}
 
-.logo {
-  font-size: 26px;
-  font-weight: bold;
-  color: #16a34a;            /* vert */
-}
-
-.logo span {
-  color: #e11d48;            /* rouge */
-}
 
 /* ===== Boutons ===== */
 .btn {
@@ -266,3 +249,35 @@ tr:hover td {
     margin-right: 6px;
   }
 }
+
+/* ===== Pagination ===== */
+.pagination {
+  display: flex;
+  justify-content: center;
+  flex-wrap: wrap;
+  gap: 6px;
+  margin-top: 18px;
+}
+
+.pagination button {
+  padding: 6px 13px;
+  border: 2px solid #16a34a;
+  border-radius: 15px;
+  background: white;
+  color: #16a34a;
+  font-weight: bold;
+  cursor: pointer;
+}
+
+.pagination button.active {
+  background: #16a34a;
+  color: white;
+}
+
+.pagination button:disabled {
+  opacity: 0.4;
+  cursor: not-allowed;
+}
+
+.btn-modifier  { background: #fef3c7; border-color: #fef3c7; color: #92400e; }
+.btn-supprimer { background: #fee2e2; border-color: #fee2e2; color: #b91c1c; }

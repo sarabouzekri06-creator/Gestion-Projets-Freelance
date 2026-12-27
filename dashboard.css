@@ -17,24 +17,7 @@ a {
 }
 
 /* ===== Barre du haut ===== */
-.navbar {
-  display: flex;
-  justify-content: space-between;
-  align-items: center;
-  padding: 15px 40px;
-  background-color: white;
-  border-bottom: 1px solid #ddd;
-}
 
-.logo {
-  font-size: 26px;
-  font-weight: bold;
-  color: #16a34a;            /* vert */
-}
-
-.logo span {
-  color: #e11d48;            /* rouge */
-}
 
 /* ===== Boutons ===== */
 .btn {
